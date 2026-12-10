@@ -1,0 +1,231 @@
+---
+import type { Locale } from '../data/types.ts';
+import { profile } from '../data/profile.ts';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section id="contacto" class="paper section contact" tabindex="-1" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section-title">{t(locale, 'contact.title')}</h2>
+  <div class="contact-side">
+    <form
+      class="bl"
+      data-contact-form
+      action={`mailto:${profile.email}`}
+      method="post"
+      enctype="text/plain"
+      data-to={profile.email}
+      data-subject={t(locale, 'contact.subject')}
+      data-msg-ok={t(locale, 'contact.ok')}
+      data-msg-error={t(locale, 'contact.error')}
+    >
+      <div class="bl-h">
+        <b>{t(locale, 'contact.formTitle')}</b>
+        <span class="mono">{t(locale, 'contact.formSub')}</span>
+      </div>
+      <div class="f-half">
+        <label for="contact-name">{t(locale, 'contact.name')}</label>
+        <input id="contact-name" name="name" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="f-half">
+        <label for="contact-email">{t(locale, 'contact.email')}</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+      </div>
+      <div class="f-full">
+        <label for="contact-message">{t(locale, 'contact.message')}</label>
+        <textarea id="contact-message" name="message" rows="5" required maxlength="4000"></textarea>
+      </div>
+      <div class="bl-foot">
+        <button class="btn btn--primary" type="submit">{t(locale, 'contact.send')}</button>
+        <p class="status" role="status" data-contact-status data-state="idle">{t(locale, 'contact.idle')}</p>
+      </div>
+    </form>
+    <div>
+      <a class="bigmail" href={`mailto:${profile.email}`}>{profile.email}</a>
+      <ul class="links">
+        <li>
+          <a href={profile.linkedin} target="_blank" rel="noopener">
+            {t(locale, 'contact.linkedin')}
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href={profile.github} target="_blank" rel="noopener">
+            {t(locale, 'contact.github')}
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href={profile.cv} download="CV-Adolfo-Angel-Perez-Salado.pdf">
+            {t(locale, 'contact.cv')}
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initContactForm } from '../scripts/contact.ts';
+  initContactForm();
+</script>
+
+<style>
+  .section-title {
+    margin-bottom: 2.5rem;
+  }
+  .contact-side {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .bl {
+    border: 3px solid var(--ink);
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    background: var(--cream);
+  }
+  .bl > * {
+    border: 1px solid var(--ink);
+    margin: -0.5px;
+    padding: 0.7rem 0.9rem;
+  }
+  .bl-h {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .bl-h b {
+    font: 900 1.5rem/1 var(--stencil);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .bl-h span {
+    font-size: 0.78rem;
+    color: var(--cream-2);
+  }
+  .f-half {
+    grid-column: span 3;
+  }
+  .f-full {
+    grid-column: 1 / -1;
+  }
+  label {
+    display: block;
+    font: 800 0.92rem/1 var(--shoulders);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    margin-bottom: 0.35rem;
+  }
+  input,
+  textarea {
+    width: 100%;
+    font: 500 1.1rem/1.4 var(--body);
+    color: var(--ink);
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--steel);
+    padding: 0.3rem 0;
+    border-radius: 0;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-bottom-color: var(--red);
+    background: rgb(242 194 48 / 0.18);
+  }
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-bottom-color: var(--red);
+    border-bottom-width: 3px;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 7.5rem;
+  }
+  .bl-foot {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+  }
+  .bl-foot .btn {
+    color: var(--ink);
+  }
+  .status {
+    min-height: 3.2rem;
+    font-weight: 600;
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--ink-2);
+    display: flex;
+    align-items: center;
+    flex: 1 1 18rem;
+  }
+  .status[data-state='ok'] {
+    background: var(--green);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .status[data-state='error'] {
+    background: var(--red);
+    color: var(--cream);
+    border-color: var(--ink);
+  }
+  .bigmail {
+    display: block;
+    font: 800 clamp(1.6rem, 0.9rem + 2.1vw, 2.9rem) / 1 var(--shoulders);
+    letter-spacing: 0.01em;
+    text-decoration-thickness: 4px;
+    text-decoration-color: var(--yellow);
+    overflow-wrap: anywhere;
+    margin-bottom: 1.6rem;
+  }
+  .links {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 800 1.25rem var(--shoulders);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.9rem 0;
+    border-bottom: 2px solid var(--ink);
+  }
+  .links a:hover {
+    color: var(--red);
+  }
+  @media (max-width: 860px) {
+    .contact-side {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 760px) {
+    .bl {
+      grid-template-columns: 1fr;
+    }
+    .f-half,
+    .f-full {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

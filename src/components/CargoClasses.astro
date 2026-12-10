@@ -1,0 +1,110 @@
+---
+import type { Locale } from '../data/types.ts';
+import { stack } from '../data/stack.ts';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+/** Ancho de cada placa en la retícula de 12 columnas (orden de `stack`). */
+const SPANS = [5, 7, 5, 3, 4, 4, 8];
+---
+
+<section id="stack" class="water section cargo-classes" tabindex="-1" aria-labelledby="stack-title">
+  <h2 id="stack-title" class="section-title">{t(locale, 'stack.title')}</h2>
+  <div class="side corr">
+    {
+      stack.map((g, i) => (
+        <div class="plate" style={`--s: ${SPANS[i] ?? 4}`}>
+          <h3>{g.group[locale]}</h3>
+          <ul>
+            {g.items.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section-title {
+    margin-bottom: 2.5rem;
+  }
+  .side {
+    --c: var(--steel);
+    border: 3px solid var(--ink);
+    padding: clamp(1.2rem, 3vw, 2.5rem);
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.1rem;
+    position: relative;
+  }
+  .side::before,
+  .side::after {
+    content: '';
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: var(--ink);
+    top: -3px;
+  }
+  .side::before {
+    left: -3px;
+  }
+  .side::after {
+    right: -3px;
+  }
+  .plate {
+    grid-column: span var(--s);
+    background: var(--cream);
+    color: var(--ink);
+    padding: 1rem 1.1rem 1.1rem;
+    position: relative;
+    border: 2px solid var(--ink);
+    background-image:
+      radial-gradient(circle, var(--steel) 2.5px, transparent 3px),
+      radial-gradient(circle, var(--steel) 2.5px, transparent 3px);
+    background-size: 12px 12px;
+    background-repeat: no-repeat;
+    background-position:
+      4px 4px,
+      calc(100% - 4px) 4px;
+  }
+  h3 {
+    font: 900 clamp(1.6rem, 1rem + 1.3vw, 2.3rem) / 1 var(--stencil);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 0.6rem 0 0.8rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.5rem;
+  }
+  li {
+    font: 700 1.05rem/1 var(--shoulders);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.55rem;
+    background: var(--ink);
+    color: var(--cream);
+  }
+  @media (max-width: 1100px) {
+    .plate {
+      grid-column: span 6;
+    }
+  }
+  @media (max-width: 760px) {
+    .side {
+      grid-template-columns: 1fr;
+    }
+    .plate {
+      grid-column: auto;
+    }
+  }
+</style>

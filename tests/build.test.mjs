@@ -89,3 +89,28 @@ test('carga y manifiesto', () => {
     assert.match(exp, /Universidad de Colima/);
   }
 });
+
+test('cierre', () => {
+  for (const path of ['', 'en']) {
+    const html = page(path);
+    const contact = section(html, 'contacto');
+    assert.match(contact, /<form[^>]*data-contact-form/, 'formulario');
+    for (const id of ['contact-name', 'contact-email', 'contact-message'])
+      assert.match(contact, new RegExp(`<label[^>]*for="${id}"`), `label ${id}`);
+    assert.match(contact, /autocomplete="name"/);
+    assert.match(contact, /autocomplete="email"/);
+    assert.match(contact, /role="status"/);
+    assert.match(contact, /href="https:\/\/www\.linkedin\.com\/in\/adolfo-angel-perez-salado-b83b99234"/);
+    assert.match(contact, /href="https:\/\/github\.com\/AngelPerez10"/);
+    assert.match(contact, /href="\/cv\.pdf"[^>]*download|download[^>]*href="\/cv\.pdf"/);
+    assert.doesNotMatch(contact, /demo/i, 'sin conmutador demo');
+
+    const about = section(html, 'sobre-mi');
+    assert.match(about, /href="https:\/\/jamxora-technologies\.vercel\.app\/"/);
+    assert.match(about, /<img[^>]*src="[^"]*AngelPerez[^"]*"[^>]*/);
+    assert.match(about, /alt="[^"]*Adolfo Angel Pérez Salado"/);
+
+    assert.equal((section(html, 'stack').match(/class="plate"/g) ?? []).length, 7, 'siete placas de stack');
+    assert.equal((section(html, 'servicios').match(/<article/g) ?? []).length, 4, 'cuatro servicios');
+  }
+});
