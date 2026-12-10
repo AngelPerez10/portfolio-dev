@@ -221,6 +221,27 @@ const otherHref = other === 'en' ? '/en/' : '/';
       font-size: 1.35rem;
     }
   }
+  @media (max-width: 360px) {
+    .header-inner {
+      gap: 0.5rem;
+    }
+    .brand {
+      font-size: 1.1rem;
+      flex-shrink: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stamp {
+      width: 3.4rem;
+      height: 3.4rem;
+      font-size: 0.9rem;
+    }
+    .lang-current,
+    .lang-other {
+      padding: 0.5rem 0.55rem;
+    }
+  }
   @media (forced-colors: active) {
     .site-menu a[aria-current='true'] {
       border-color: Highlight;

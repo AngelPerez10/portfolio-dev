@@ -238,7 +238,7 @@ const tiers = [
     .cell[data-size='20'] b {
       font-size: 1.9rem;
     }
-    .cell[aria-pressed='true'] {
+    .cell[aria-pressed='true']:not(:focus-visible) {
       outline: none;
     }
     :global(.js) .sheets {

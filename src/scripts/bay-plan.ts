@@ -2,6 +2,8 @@
  * Plano de estiba: una celda elige la ficha de carga.
  * Escritorio: ficha lateral. Móvil (≤760px): hoja inferior no modal, con Esc y botón de cierre.
  */
+import { focusLeftSheets } from './sheet-focus.ts';
+
 const MOBILE = '(max-width: 760px)';
 
 let root: HTMLElement | null = null;
@@ -68,6 +70,15 @@ export function initBayPlan(): void {
     if (!cell?.dataset.cell) return;
     const target = show(cell.dataset.cell);
     if (target && isMobile()) openMobile(target, cell);
+  });
+
+  // Hoja no modal: si el foco se va a otra parte de la página, la hoja se cierra y no tapa lo que sigue.
+  sheets?.addEventListener('focusout', (e) => {
+    if (!sheets?.classList.contains('is-open')) return;
+    if (focusLeftSheets(sheets, e.relatedTarget)) {
+      sheets.classList.remove('is-open');
+      returnFocus = null;
+    }
   });
 
   document.addEventListener('keydown', (e) => {

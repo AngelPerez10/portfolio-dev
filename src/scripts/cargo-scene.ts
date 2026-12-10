@@ -4,6 +4,7 @@
  */
 import type * as THREEType from 'three';
 import type { ProjectKind } from '../data/types.ts';
+import { cameraTarget, cameraRadius } from './framing.ts';
 
 export interface ProjectPin {
   id: string;
@@ -318,7 +319,8 @@ function build(
   }
 
   // Cámara en órbita suave
-  const target = new THREE.Vector3(compact ? 1.2 : 0.9, compact ? 3.3 : 2.0, 0);
+  const aim = cameraTarget(compact);
+  const target = new THREE.Vector3(aim.x, aim.y, aim.z);
   const baseAz = THREE.MathUtils.degToRad(compact ? 16 : 36);
   const baseEl = THREE.MathUtils.degToRad(compact ? 12 : 22);
   const AMP = THREE.MathUtils.degToRad(15);
@@ -331,8 +333,7 @@ function build(
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
-    const need = (compact ? 4.4 : 6.0) / (Math.tan(THREE.MathUtils.degToRad(15)) * Math.min(camera.aspect, 1.6));
-    R = Math.max(compact ? 13 : 14, need);
+    R = cameraRadius(camera.aspect, compact);
     camera.updateProjectionMatrix();
     wake();
   }
