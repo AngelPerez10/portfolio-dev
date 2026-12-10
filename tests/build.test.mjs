@@ -61,3 +61,31 @@ test('hero', () => {
     assert.doesNotMatch(head, /three/i, 'three no se precarga en <head>');
   }
 });
+
+test('carga y manifiesto', () => {
+  for (const path of ['', 'en']) {
+    const html = page(path);
+    const work = section(html, 'proyectos');
+    const cells = [...work.matchAll(/<button[^>]*class="cell[^"]*"[^>]*>/g)].map((m) => m[0]);
+    assert.equal(cells.length, 7, `7 celdas en /${path}`);
+    for (const c of cells) {
+      const target = c.match(/aria-controls="([^"]+)"/)?.[1];
+      assert.ok(target, 'celda con aria-controls');
+      assert.match(work, new RegExp(`<article[^>]*id="${target}"`), `ficha ${target} en el HTML`);
+    }
+    // Las fichas existen como lista accesible, no solo dentro de un <dialog>
+    assert.doesNotMatch(work, /<dialog/);
+    const repos = [...work.matchAll(/href="(https:\/\/github\.com\/[^"]+)"/g)].map((m) => m[1]).sort();
+    assert.deepEqual(repos, ['https://github.com/AngelPerez10/MathPou', 'https://github.com/AngelPerez10/bun-ai-api']);
+    assert.match(work, /href="https:\/\/jamxora-technologies\.vercel\.app\/"/);
+
+    const exp = section(html, 'experiencia');
+    const a = exp.indexOf('Grupo Intrax GPS');
+    const b = exp.indexOf('ATR Servicios Logísticos');
+    const c = exp.indexOf('Grupo Integra Comunicaciones');
+    assert.ok(a > -1 && a < b && b < c, 'orden de experiencia');
+    for (const d of ['2026-01', '2025-08', '2025-12', '2025-01', '2025-06', '2021-08'])
+      assert.match(exp, new RegExp(`<time datetime="${d}"`), `fecha ${d}`);
+    assert.match(exp, /Universidad de Colima/);
+  }
+});

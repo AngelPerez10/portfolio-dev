@@ -37,7 +37,7 @@ const es = {
 
   'work.title': 'Proyectos',
   'work.intro':
-    'El plano de estiba: cada celda es un proyecto, ubicado por bahía, fila y nivel. Los de 40′ son los grandes; los de 20′, los chicos. Elige uno para abrir su ficha de carga.',
+    "El plano de estiba: cada celda es un proyecto, ubicado por bahía, fila y nivel. Los de 40' son los grandes; los de 20', los chicos. Elige uno para abrir su ficha de carga.",
   'work.planLabel': 'Plano de estiba de proyectos',
   'work.bay': 'Bahía',
   'sheet.type': 'Tipo',
@@ -129,7 +129,7 @@ const en: Record<UiKey, string> = {
 
   'work.title': 'Work',
   'work.intro':
-    'The stowage plan: each cell is a project, located by bay, row and tier. 40′ cells are the large ones; 20′, the small ones. Pick one to open its cargo sheet.',
+    "The stowage plan: each cell is a project, located by bay, row and tier. 40' cells are the large ones; 20', the small ones. Pick one to open its cargo sheet.",
   'work.planLabel': 'Project stowage plan',
   'work.bay': 'Bay',
   'sheet.type': 'Type',

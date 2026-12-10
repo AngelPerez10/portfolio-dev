@@ -5,6 +5,8 @@ import ManifestStrip from './ManifestStrip.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
 import Hero from './Hero.astro';
+import BayPlan from './BayPlan.astro';
+import Manifest from './Manifest.astro';
 import { t } from '../i18n/ui.ts';
 
 interface Props {
@@ -19,8 +21,8 @@ const { locale } = Astro.props;
   <SiteNav locale={locale} />
   <main>
     <Hero locale={locale} />
-    <section id="proyectos" class="water" tabindex="-1"></section>
-    <section id="experiencia" class="paper" tabindex="-1"></section>
+    <BayPlan locale={locale} />
+    <Manifest locale={locale} />
     <section id="stack" class="water" tabindex="-1"></section>
     <section id="servicios" class="paper" tabindex="-1"></section>
     <section id="sobre-mi" class="water" tabindex="-1"></section>

@@ -1,0 +1,184 @@
+---
+import type { Locale } from '../data/types.ts';
+import { experience } from '../data/experience.ts';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const fmt = new Intl.DateTimeFormat(locale === 'es' ? 'es-MX' : 'en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+function label(ym: string): string {
+  const s = fmt.format(new Date(`${ym}-01T00:00:00Z`)).replace('.', '').replace(' de ', ' ');
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+const jobs = experience.filter((e) => e.kind === 'job');
+const school = experience.find((e) => e.kind === 'education');
+---
+
+<section id="experiencia" class="paper section exp" tabindex="-1" aria-labelledby="exp-title">
+  <h2 id="exp-title" class="section-title">{t(locale, 'exp.title')}</h2>
+  <table class="manifest-table">
+    <thead>
+      <tr>
+        <th scope="col">{t(locale, 'exp.company')}</th>
+        <th scope="col">{t(locale, 'exp.role')}</th>
+        <th scope="col">{t(locale, 'exp.dates')}</th>
+        <th scope="col">{t(locale, 'exp.cargo')}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        jobs.map((job) => (
+          <tr class:list={{ now: job.end === null }}>
+            <th scope="row">{job.company}</th>
+            <td class="role">{job.role[locale]}</td>
+            <td class="dates mono">
+              <time datetime={job.start}>{label(job.start)}</time> –{' '}
+              {job.end ? <time datetime={job.end}>{label(job.end)}</time> : <span>{t(locale, 'exp.present')}</span>}
+            </td>
+            <td>
+              <ul>
+                {job.points.map((pt) => (
+                  <li>{pt[locale]}</li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+        ))
+      }
+      {
+        school && (
+          <tr class="yard">
+            <th scope="row">{school.company}</th>
+            <td class="role">
+              <span class="yard-label">{t(locale, 'exp.shipyard')}</span>
+              {school.role[locale]}
+            </td>
+            <td class="dates mono">
+              <time datetime={school.start}>{label(school.start)}</time> –{' '}
+              {school.end && <time datetime={school.end}>{label(school.end)}</time>}
+            </td>
+            <td>{school.place?.[locale]}</td>
+          </tr>
+        )
+      }
+    </tbody>
+  </table>
+</section>
+
+<style>
+  .section-title {
+    margin-bottom: 2.5rem;
+  }
+  .manifest-table {
+    width: 100%;
+    border-collapse: collapse;
+    border-top: 4px solid var(--ink);
+  }
+  thead th {
+    font: 800 1rem var(--shoulders);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: left;
+    padding: 0.7rem 1rem 0.7rem 0;
+    border-bottom: 2px solid var(--ink);
+    color: var(--ink-2);
+  }
+  tbody th,
+  td {
+    padding: 1.4rem 1.5rem 1.4rem 0;
+    vertical-align: top;
+    border-bottom: 1px solid var(--steel);
+    text-align: left;
+  }
+  tbody th {
+    font: 900 clamp(1.5rem, 1rem + 1.2vw, 2.1rem) / 1 var(--stencil);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    width: 22%;
+  }
+  .role {
+    font: 800 1.3rem/1.1 var(--shoulders);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    width: 16%;
+  }
+  .dates {
+    font-size: 0.92rem;
+    line-height: 1.5;
+    width: 15%;
+    white-space: nowrap;
+  }
+  .now .dates {
+    color: var(--red);
+  }
+  ul {
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.3rem;
+    max-width: 44rem;
+  }
+  .yard > * {
+    background: var(--ink);
+    color: var(--cream);
+    border: 0;
+    padding: 1.2rem 1rem;
+  }
+  .yard th {
+    color: var(--yellow);
+  }
+  .yard-label {
+    font: 800 0.95rem var(--shoulders);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    color: var(--cream-2);
+    margin-bottom: 0.3rem;
+  }
+
+  @media (max-width: 1100px) {
+    tbody th {
+      width: 24%;
+    }
+  }
+  /* Móvil: cada fila es un documento */
+  @media (max-width: 760px) {
+    .manifest-table,
+    tbody,
+    tr,
+    tbody th,
+    td {
+      display: block;
+      width: 100% !important;
+    }
+    thead {
+      display: none;
+    }
+    .manifest-table {
+      border-top: 0;
+    }
+    tr {
+      border: 3px solid var(--ink);
+      margin-bottom: 1rem;
+      padding: 1rem;
+      background: rgb(255 255 255 / 0.6);
+    }
+    tbody th,
+    td {
+      border: 0;
+      padding: 0.3rem 0;
+    }
+    .dates {
+      white-space: normal;
+      color: var(--red);
+    }
+    tr.yard {
+      background: var(--ink);
+    }
+    .yard > * {
+      padding: 0.3rem 0;
+    }
+  }
+</style>

@@ -54,6 +54,7 @@ const [first, last] = profile.shortName.split(' ');
 
 <script>
   import { mountCargoScene, type ProjectPin } from '../scripts/cargo-scene.ts';
+  import { openSheet } from '../scripts/bay-plan.ts';
 
   const host = document.querySelector<HTMLElement>('[data-cargo-stage]');
   if (host) {
@@ -62,7 +63,7 @@ const [first, last] = profile.shortName.split(' ');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       mountCargoScene(host, pins, {
         reduced,
-        onSelect: (id) => window.dispatchEvent(new CustomEvent('cargo:select', { detail: id })),
+        onSelect: openSheet,
       });
     };
     const idle = (fn: () => void) =>

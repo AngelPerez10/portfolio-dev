@@ -1,0 +1,179 @@
+---
+import type { Locale, Project } from '../data/types.ts';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+  project: Project;
+}
+const { locale, project: p } = Astro.props;
+const color = { personal: 'var(--blue)', client: 'var(--red)', 'own-company': 'var(--yellow)' }[p.kind];
+const headingId = `sheet-${p.id}-title`;
+---
+
+<article class="sheet" id={`sheet-${p.id}`} data-sheet={p.id} aria-labelledby={headingId} tabindex="-1">
+  <header class:list={['sheet-top', 'corr', { 'on-yellow': p.kind === 'own-company' }]} style={`--c: ${color}`}>
+    <span class="size">{p.size}'</span>
+    <h3 id={headingId}>{p.name}</h3>
+    <p class="code mono">{p.code}</p>
+  </header>
+  <div class="sheet-body">
+    <p>{p.summary[locale]}</p>
+    <dl>
+      <dt>{t(locale, 'sheet.type')}</dt>
+      <dd>{t(locale, `kind.${p.kind}`)}</dd>
+      <dt>{t(locale, 'sheet.position')}</dt>
+      <dd class="mono">{p.pos}</dd>
+    </dl>
+    <ul class="chips" aria-label={t(locale, 'sheet.stack')}>
+      {p.stack.map((s) => <li>{s}</li>)}
+    </ul>
+    {
+      p.kind === 'client' && (
+        <p class="client">
+          <span class="client-flag">{t(locale, 'sheet.clientProject')}</span>
+          <span class="client-note">{t(locale, 'sheet.clientNote')}</span>
+        </p>
+      )
+    }
+    {
+      p.repo && (
+        <a class="sheet-link" href={p.repo} target="_blank" rel="noopener">
+          {t(locale, 'sheet.repo')}
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
+      )
+    }
+    {
+      p.site && (
+        <a class="sheet-link" href={p.site} target="_blank" rel="noopener">
+          {t(locale, 'sheet.site')}
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg>
+        </a>
+      )
+    }
+    <p class="note">{t(locale, 'sheet.codeNote')}</p>
+  </div>
+  <button class="sheet-close" type="button" data-sheet-close>{t(locale, 'sheet.close')}</button>
+</article>
+
+<style>
+  .sheet {
+    background: var(--cream);
+    color: var(--ink);
+    border: 2px solid var(--cream);
+    position: relative;
+  }
+  .sheet:focus {
+    outline: none;
+  }
+  .sheet:focus-visible {
+    outline: 3px solid var(--yellow);
+  }
+  .sheet-top {
+    padding: 1.2rem 1.3rem 1rem;
+    color: var(--cream);
+    position: relative;
+    border-bottom: 3px solid var(--ink);
+  }
+  .sheet-top.on-yellow {
+    color: var(--ink);
+  }
+  h3 {
+    font: 900 clamp(2.4rem, 1.2rem + 3vw, 3.6rem) / 0.9 var(--stencil);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding-right: 3.5rem;
+    overflow-wrap: anywhere;
+  }
+  .code {
+    font-size: 0.85rem;
+    margin-top: 0.6rem;
+  }
+  .size {
+    position: absolute;
+    right: 1.1rem;
+    top: 1rem;
+    font: 800 0.95rem var(--shoulders);
+    letter-spacing: 0.1em;
+    border: 2px solid currentColor;
+    padding: 0.2rem 0.5rem;
+  }
+  .sheet-body {
+    padding: 1.2rem 1.3rem 1.4rem;
+    display: grid;
+    gap: 1rem;
+    justify-items: start;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.35rem 1rem;
+    font-size: 0.98rem;
+  }
+  dt {
+    font: 800 0.95rem var(--shoulders);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+  }
+  dd {
+    font-weight: 500;
+    margin: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    padding: 0;
+    list-style: none;
+  }
+  .chips li {
+    font: 800 0.95rem/1 var(--shoulders);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border: 2px solid var(--ink);
+    padding: 0.3rem 0.5rem;
+  }
+  .client {
+    display: grid;
+    gap: 0.4rem;
+    justify-items: start;
+  }
+  .client-flag {
+    font: 800 1rem var(--shoulders);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: var(--ink);
+    color: var(--cream);
+    padding: 0.4rem 0.7rem;
+  }
+  .client-note {
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+  .sheet-link {
+    font: 800 1.1rem var(--shoulders);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    text-decoration-thickness: 2px;
+  }
+  .note {
+    font: 400 0.72rem/1.4 var(--mono);
+    color: var(--ink-2);
+    border-top: 1px dashed var(--steel);
+    padding-top: 0.6rem;
+    justify-self: stretch;
+  }
+  .sheet-close {
+    display: none;
+  }
+</style>
