@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { root, page, allHtml } from './helpers.mjs';
+import { root, page, allHtml, section } from './helpers.mjs';
 
 test('build sin rastros de la plantilla', () => {
   const files = allHtml();
@@ -39,5 +39,25 @@ test('navegación', () => {
     }
     assert.match(html, /popovertarget="site-menu"/);
     assert.match(html, new RegExp(`href="${other}"[^>]*hreflang=|hreflang="[a-z]+"[^>]*href="${other}"`), `selector de idioma en /${path}`);
+  }
+});
+
+test('hero', () => {
+  for (const path of ['', 'en']) {
+    const html = page(path);
+    const hero = section(html, 'inicio');
+    assert.ok(hero, `#inicio en /${path}`);
+    assert.match(hero, /<h1[^>]*>[\s\S]*Adolfo[\s\S]*Angel[\s\S]*<\/h1>/);
+    assert.match(hero, /href="mailto:angeelp7457@gmail\.com"/);
+    assert.match(hero, /<svg[^>]*role="img"[^>]*aria-label="[^"]+"/, 'respaldo SVG accesible');
+    const host = hero.match(/data-projects="([^"]+)"/);
+    assert.ok(host, 'host de la escena con data-projects');
+    const pins = JSON.parse(host[1].replaceAll('&quot;', '"').replaceAll('&#34;', '"').replaceAll('&amp;', '&'));
+    assert.equal(pins.length, 7);
+    for (const p of pins) assert.deepEqual(Object.keys(p).sort(), ['code', 'id', 'kind', 'name', 'stack']);
+    const head = html.split('</head>')[0];
+    assert.match(html, /<script type="module"/, 'script de módulo');
+    assert.doesNotMatch(head, /<script(?![^>]*type="module")(?![^>]*\b(defer|async)\b)[^>]*\ssrc=/, 'sin scripts bloqueantes en <head>');
+    assert.doesNotMatch(head, /three/i, 'three no se precarga en <head>');
   }
 });

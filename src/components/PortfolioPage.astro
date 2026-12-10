@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import ManifestStrip from './ManifestStrip.astro';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
+import Hero from './Hero.astro';
 import { t } from '../i18n/ui.ts';
 
 interface Props {
@@ -17,7 +18,7 @@ const { locale } = Astro.props;
   <ManifestStrip locale={locale} />
   <SiteNav locale={locale} />
   <main>
-    <section id="inicio" class="water" tabindex="-1"></section>
+    <Hero locale={locale} />
     <section id="proyectos" class="water" tabindex="-1"></section>
     <section id="experiencia" class="paper" tabindex="-1"></section>
     <section id="stack" class="water" tabindex="-1"></section>

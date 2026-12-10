@@ -1,0 +1,54 @@
+---
+/** Respaldo estático de la pila: se ve sin JS, sin WebGL y hasta el primer fotograma 3D. */
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<svg class="stack-fallback" viewBox="0 0 540 440" role="img" aria-label={label}>
+  <defs>
+    <pattern id="corr-pattern" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="3" height="8" fill="#000" opacity=".2"></rect>
+      <rect x="3" width="2" height="8" fill="#fff" opacity=".1"></rect>
+    </pattern>
+  </defs>
+  <rect x="10" y="372" width="520" height="30" style="fill: var(--steel)"></rect>
+  <rect x="4" y="402" width="532" height="22" style="fill: var(--red)"></rect>
+  <g style="font-family: var(--stencil)" font-weight="900" font-size="30" letter-spacing="1.5">
+    <rect x="30" y="296" width="150" height="76" style="fill: var(--red)"></rect>
+    <rect x="30" y="296" width="150" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="42" y="342" style="fill: var(--cream)">ZONTEC</text>
+    <rect x="30" y="220" width="75" height="76" style="fill: var(--blue)"></rect>
+    <rect x="30" y="220" width="75" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="38" y="266" style="fill: var(--cream)" font-size="19">MATHPOU</text>
+    <rect x="30" y="144" width="150" height="76" style="fill: var(--blue)"></rect>
+    <rect x="30" y="144" width="150" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="42" y="190" style="fill: var(--cream)">AATRACK</text>
+    <rect x="195" y="296" width="150" height="76" style="fill: var(--red)"></rect>
+    <rect x="195" y="296" width="150" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="207" y="342" style="fill: var(--cream)">WIBO</text>
+    <rect x="195" y="220" width="75" height="76" style="fill: var(--blue)"></rect>
+    <rect x="195" y="220" width="75" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="201" y="266" style="fill: var(--cream)" font-size="15">BUN-AI-API</text>
+    <rect x="360" y="296" width="75" height="76" style="fill: var(--yellow)"></rect>
+    <rect x="360" y="296" width="75" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="366" y="342" style="fill: var(--ink)" font-size="17">JAMXORA</text>
+    <rect x="360" y="220" width="150" height="76" style="fill: var(--blue)"></rect>
+    <rect x="360" y="220" width="150" height="76" fill="url(#corr-pattern)"></rect>
+    <text x="372" y="266" style="fill: var(--cream)">DOLFTERM</text>
+  </g>
+  <g style="stroke: var(--cream)" stroke-width="3" fill="none">
+    <path d="M470 372V70M530 372V70M470 70h60M300 90h230M300 90l170-20"></path>
+  </g>
+  <rect x="380" y="128" width="110" height="8" style="fill: var(--yellow)"></rect>
+  <path d="M400 90v38M470 90v38" style="stroke: var(--cream)" stroke-width="1.5"></path>
+</svg>
+
+<style>
+  .stack-fallback {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+  }
+</style>

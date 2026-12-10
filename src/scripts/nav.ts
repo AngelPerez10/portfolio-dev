@@ -1,7 +1,7 @@
 /**
  * Navegación del sitio (guías navbar y scrollspy de modern-web-guidance):
  * - Colapsada por defecto (popover). Pasa a fila cuando cabe, midiendo el ancho real.
- * - Sección activa con :target-current donde existe; si no, IntersectionObserver + aria-current.
+ * - Sección activa con IntersectionObserver + aria-current (ninguna mientras se ve la portada).
  */
 export function initNav(): void {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
@@ -42,23 +42,15 @@ export function initNav(): void {
   const sync = (id: string | null) =>
     links.forEach((a) => a.setAttribute('aria-current', String(a.getAttribute('href') === `#${id}`)));
 
-  if (CSS.supports('scroll-target-group: auto')) {
-    const fromCss = () => {
-      const current = menu.querySelector<HTMLAnchorElement>('a:target-current');
-      sync(current?.getAttribute('href')?.slice(1) ?? null);
-    };
-    fromCss();
-    document.addEventListener('scrollend', fromCss);
-  } else {
-    const sections = links
-      .map((a) => document.getElementById(a.getAttribute('href')!.slice(1)))
-      .filter((s): s is HTMLElement => !!s);
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) sync(entry.target.id);
-      },
-      { rootMargin: '-50% 0px -50% 0px' },
-    );
-    sections.forEach((s) => io.observe(s));
-  }
+  // Sin :target-current: marcaría «Proyectos» estando aún en la portada.
+  const sections = ['inicio', ...links.map((a) => a.getAttribute('href')!.slice(1))]
+    .map((id) => document.getElementById(id))
+    .filter((s): s is HTMLElement => !!s);
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) if (entry.isIntersecting) sync(entry.target.id);
+    },
+    { rootMargin: '-50% 0px -50% 0px' },
+  );
+  sections.forEach((s) => io.observe(s));
 }

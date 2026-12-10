@@ -1,0 +1,262 @@
+---
+import type { Locale } from '../data/types.ts';
+import { profile } from '../data/profile.ts';
+import { projects } from '../data/projects.ts';
+import { t } from '../i18n/ui.ts';
+import StackFallback from './StackFallback.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const pins = projects.map(({ id, name, code, kind, stack }) => ({ id, name, code, kind, stack }));
+const [first, last] = profile.shortName.split(' ');
+---
+
+<section id="inicio" class="water hero" tabindex="-1" aria-labelledby="hero-name">
+  <h1 id="hero-name" class="hero-name"><span>{first}</span> <span>{last}</span></h1>
+
+  <div
+    class="stage"
+    data-cargo-stage
+    data-projects={JSON.stringify(pins)}
+    data-scene-label={t(locale, 'hero.sceneLabel')}
+  >
+    <div class="stage-fallback">
+      <StackFallback label={t(locale, 'hero.fallbackLabel')} />
+    </div>
+    <div class="tag" data-cargo-tag aria-hidden="true"><b></b><span></span></div>
+  </div>
+
+  <div class="hero-body">
+    <p class="role">{profile.role[locale]}</p>
+    <p class="lead">{profile.pitch[locale]}</p>
+    <div class="actions">
+      <a class="btn btn--primary" href={`mailto:${profile.email}`}>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 8 9-8"></path></svg>
+        <span>{t(locale, 'hero.cta')}</span>
+      </a>
+      <a class="btn" href="#proyectos">
+        <span>{t(locale, 'hero.cargo')}</span>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"></path></svg>
+      </a>
+    </div>
+    <p class="hero-id mono">{t(locale, 'hero.codesNote')}</p>
+  </div>
+
+  <ul class="legend" aria-label={t(locale, 'legend.label')}>
+    <li><i style="--c: var(--blue)"></i>{t(locale, 'kind.personal')}</li>
+    <li><i style="--c: var(--red)"></i>{t(locale, 'kind.client')}</li>
+    <li><i style="--c: var(--yellow)"></i>{t(locale, 'kind.own-company')}</li>
+  </ul>
+</section>
+
+<script>
+  import { mountCargoScene, type ProjectPin } from '../scripts/cargo-scene.ts';
+
+  const host = document.querySelector<HTMLElement>('[data-cargo-stage]');
+  if (host) {
+    const start = () => {
+      const pins = JSON.parse(host.dataset.projects ?? '[]') as ProjectPin[];
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      mountCargoScene(host, pins, {
+        reduced,
+        onSelect: (id) => window.dispatchEvent(new CustomEvent('cargo:select', { detail: id })),
+      });
+    };
+    const idle = (fn: () => void) =>
+      'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 1500 }) : setTimeout(fn, 300);
+    if (document.readyState === 'complete') idle(start);
+    else addEventListener('load', () => idle(start), { once: true });
+  }
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    z-index: 2;
+    min-height: calc(100svh - 7.6rem);
+    padding: clamp(2rem, 4vw, 3.5rem) var(--pad) 5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 46%) 1fr;
+    grid-template-rows: auto 1fr;
+    align-content: center;
+  }
+  .hero-name {
+    grid-column: 1;
+    font: 900 var(--step-display) / 0.9 var(--stencil);
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    position: relative;
+    z-index: 4;
+  }
+  .hero-name span {
+    display: block;
+  }
+  .hero-body {
+    grid-column: 1;
+    position: relative;
+    z-index: 4;
+    max-width: 40rem;
+  }
+  .role {
+    margin-top: 1.4rem;
+    font: 800 var(--step-role) / 1.05 var(--shoulders);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--yellow);
+  }
+  .lead {
+    margin-top: 1.2rem;
+    font-size: var(--step-lead);
+    max-width: 34rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+  .hero-id {
+    margin-top: 2.2rem;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    color: var(--cream-2);
+    max-width: 30rem;
+  }
+
+  .stage {
+    position: absolute;
+    z-index: 3;
+    right: 0;
+    top: 0;
+    width: 56%;
+    height: calc(100% + 150px);
+    pointer-events: none;
+    content-visibility: auto;
+    contain-intrinsic-size: auto 40rem;
+  }
+  .stage :global(canvas) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: auto;
+    touch-action: pan-y;
+  }
+  .stage-fallback {
+    position: absolute;
+    inset: 6% 2% 4% 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.4s;
+  }
+  .stage:global(.gl-on) .stage-fallback {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 5;
+    background: var(--cream);
+    color: var(--ink);
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--ink);
+    pointer-events: none;
+    opacity: 0;
+    transform: translate(-50%, -120%);
+    transition: opacity 0.2s;
+    white-space: nowrap;
+  }
+  .tag:global(.on) {
+    opacity: 1;
+  }
+  .tag b {
+    display: block;
+    font: 900 1.3rem/1 var(--stencil);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .tag span {
+    font: 500 0.8rem/1.2 var(--mono);
+  }
+
+  .legend {
+    position: absolute;
+    left: var(--pad);
+    bottom: 1.1rem;
+    z-index: 4;
+    display: flex;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    font: 600 0.95rem var(--shoulders);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+  .legend i {
+    display: inline-block;
+    width: 1.2rem;
+    height: 0.8rem;
+    margin-right: 0.4rem;
+    border: 1px solid var(--cream);
+    background: var(--c);
+    vertical-align: -0.05rem;
+  }
+
+  @media (max-width: 1100px) {
+    .hero {
+      grid-template-columns: minmax(0, 52%) 1fr;
+    }
+  }
+
+  /* Móvil: la bahía compacta entra en el primer pantallazo, bajo el nombre */
+  @media (max-width: 860px) {
+    .hero {
+      display: block;
+      min-height: 0;
+      padding-top: 1.5rem;
+      padding-bottom: 0;
+    }
+    .stage {
+      position: relative;
+      width: calc(100% + var(--pad) * 2);
+      margin: 0.25rem calc(var(--pad) * -1) 0;
+      height: clamp(15rem, 74vw, 24rem);
+      top: auto;
+      contain-intrinsic-size: auto 16rem;
+    }
+    .stage-fallback {
+      inset: 0 var(--pad);
+    }
+    .role {
+      margin-top: 0.4rem;
+    }
+    .hero-id {
+      display: none;
+    }
+    .legend {
+      position: static;
+      padding: 1.2rem 0 1.4rem;
+    }
+    .tag {
+      transform: translate(-50%, -125%);
+    }
+  }
+  @media (max-width: 760px) {
+    .actions .btn {
+      flex: 1 1 auto;
+      padding: 0.9rem 1.2rem;
+    }
+  }
+  @media (max-width: 400px) {
+    .hero-name {
+      font-size: 3.5rem;
+    }
+  }
+</style>
