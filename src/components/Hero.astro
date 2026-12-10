@@ -221,14 +221,14 @@ const [first, last] = profile.shortName.split(' ');
     .hero {
       display: block;
       min-height: 0;
-      padding-top: 1.5rem;
+      padding-top: 1.1rem;
       padding-bottom: 0;
     }
     .stage {
       position: relative;
       width: calc(100% + var(--pad) * 2);
       margin: 0.25rem calc(var(--pad) * -1) 0;
-      height: clamp(15rem, 74vw, 24rem);
+      height: clamp(13rem, 60vw, 24rem);
       top: auto;
       contain-intrinsic-size: auto 16rem;
     }
@@ -237,6 +237,14 @@ const [first, last] = profile.shortName.split(' ');
     }
     .role {
       margin-top: 0.4rem;
+    }
+    .lead {
+      margin-top: 0.8rem;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .actions {
+      margin-top: 1.2rem;
     }
     .hero-id {
       display: none;

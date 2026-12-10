@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { root, page, allHtml, section } from './helpers.mjs';
+import { root, dist, page, allHtml, section } from './helpers.mjs';
 
 test('build sin rastros de la plantilla', () => {
   const files = allHtml();
@@ -113,4 +113,28 @@ test('cierre', () => {
     assert.equal((section(html, 'stack').match(/class="plate"/g) ?? []).length, 7, 'siete placas de stack');
     assert.equal((section(html, 'servicios').match(/<article/g) ?? []).length, 4, 'cuatro servicios');
   }
+});
+
+test('seo', () => {
+  const titles = { '': /<title>Adolfo Angel · Ingeniero de Software Full-Stack<\/title>/, en: /<title>Adolfo Angel · Full-Stack Software Engineer<\/title>/ };
+  for (const path of ['', 'en']) {
+    const html = page(path);
+    const head = html.split('</head>')[0];
+    assert.match(head, titles[path]);
+    assert.match(head, /<meta name="description" content="[^"]{60,}"/);
+    assert.match(head, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png"/);
+    assert.match(head, /<meta property="og:locale" content="(es_MX|en_US)"/);
+    assert.match(head, /<meta name="twitter:card" content="summary_large_image"/);
+    assert.match(head, /<link rel="canonical" href="https:\/\/[^"]+"/);
+    const ld = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ld, 'JSON-LD');
+    const person = JSON.parse(ld[1]);
+    assert.equal(person['@type'], 'Person');
+    assert.equal(person.name, 'Adolfo Angel Pérez Salado');
+    assert.ok(person.jobTitle);
+    assert.equal(person.email, 'mailto:angeelp7457@gmail.com');
+    assert.deepEqual(person.sameAs.sort(), ['https://github.com/AngelPerez10', 'https://www.linkedin.com/in/adolfo-angel-perez-salado-b83b99234']);
+  }
+  assert.ok(existsSync(join(dist, 'robots.txt')), 'robots.txt');
+  assert.ok(existsSync(join(dist, 'og.png')), 'og.png');
 });

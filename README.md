@@ -23,3 +23,8 @@ pnpm build       # genera dist/
 - Secciones: `src/components/`
 - Tokens de diseño: `src/styles/tokens.css`
 - CV: `public/cv.pdf` (se genera desde `rendercv.yaml`)
+
+## Imágenes
+
+- `public/og.png`: captura 1200×630 del primer viewport de `/` (impeccable shot sobre `pnpm preview`). Regenerarla si cambia el hero.
+- `src/assets/AngelPerez.png`: retrato que el sitio sirve optimizado; `public/AngelPerez.png` es la imagen del JSON-LD.
