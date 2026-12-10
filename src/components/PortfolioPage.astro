@@ -1,0 +1,47 @@
+---
+import type { Locale } from '../data/types.ts';
+import Base from '../layouts/Base.astro';
+import ManifestStrip from './ManifestStrip.astro';
+import SiteNav from './SiteNav.astro';
+import SiteFooter from './SiteFooter.astro';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<Base locale={locale} title={t(locale, 'meta.title')} description={t(locale, 'meta.description')}>
+  <a class="skip" href="#proyectos">{t(locale, 'skip')}</a>
+  <ManifestStrip locale={locale} />
+  <SiteNav locale={locale} />
+  <main>
+    <section id="inicio" class="water" tabindex="-1"></section>
+    <section id="proyectos" class="water" tabindex="-1"></section>
+    <section id="experiencia" class="paper" tabindex="-1"></section>
+    <section id="stack" class="water" tabindex="-1"></section>
+    <section id="servicios" class="paper" tabindex="-1"></section>
+    <section id="sobre-mi" class="water" tabindex="-1"></section>
+    <section id="contacto" class="paper" tabindex="-1"></section>
+  </main>
+  <SiteFooter locale={locale} />
+</Base>
+
+<style>
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 0.75rem 1rem;
+    font: 800 1rem var(--shoulders);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .skip:focus {
+    top: 1rem;
+  }
+</style>

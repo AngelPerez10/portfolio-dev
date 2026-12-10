@@ -1,0 +1,68 @@
+---
+import type { Locale } from '../data/types.ts';
+import { profile } from '../data/profile.ts';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<div class="manifest" role="group" aria-label={t(locale, 'manifest.label')}>
+  <span><small>{t(locale, 'manifest.vessel')}</small><b>{profile.shortName}</b></span>
+  <span><small>{t(locale, 'manifest.origin')}</small><b>{t(locale, 'manifest.originValue')}</b></span>
+  <span><small>{t(locale, 'manifest.destination')}</small><b>{profile.mode[locale]}</b></span>
+  <span><small>{t(locale, 'manifest.status')}</small><b class="ok">{profile.status[locale]}</b></span>
+</div>
+
+<style>
+  .manifest {
+    background: var(--ink);
+    color: var(--cream);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem 2rem;
+    padding: 0.55rem var(--pad);
+    font: 600 0.95rem/1.2 var(--shoulders);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  span {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  small {
+    font: 500 0.78rem var(--body);
+    letter-spacing: 0.06em;
+    color: var(--cream-2);
+  }
+  b {
+    font-weight: 800;
+  }
+  .ok {
+    color: var(--ok);
+  }
+  .ok::before {
+    content: '';
+    display: inline-block;
+    width: 0.6rem;
+    height: 0.6rem;
+    background: var(--green);
+    border: 1px solid var(--ok);
+    margin-right: 0.45rem;
+  }
+  @media (max-width: 760px) {
+    .manifest {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.35rem 1rem;
+      padding-block: 0.6rem;
+    }
+    span,
+    small {
+      display: block;
+    }
+  }
+</style>

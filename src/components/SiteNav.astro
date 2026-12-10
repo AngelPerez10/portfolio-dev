@@ -1,0 +1,230 @@
+---
+import type { Locale } from '../data/types.ts';
+import { profile } from '../data/profile.ts';
+import { t, type UiKey } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+
+const links: [string, UiKey][] = [
+  ['proyectos', 'nav.work'],
+  ['experiencia', 'nav.experience'],
+  ['stack', 'nav.stack'],
+  ['servicios', 'nav.services'],
+  ['sobre-mi', 'nav.about'],
+  ['contacto', 'nav.contact'],
+];
+const other: Locale = locale === 'es' ? 'en' : 'es';
+const otherHref = other === 'en' ? '/en/' : '/';
+---
+
+<header class="site-header" data-site-header>
+  <div class="header-inner">
+    <a class="brand" href="#inicio">{profile.shortName}</a>
+    <nav class="site-nav" aria-label={t(locale, 'nav.label')}>
+      <button class="stamp" type="button" popovertarget="site-menu" aria-controls="site-menu">{t(locale, 'nav.menu')}</button>
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {
+          links.map(([id, key]) => (
+            <li>
+              <a href={`#${id}`}>{t(locale, key)}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label={t(locale, 'lang.label')}>
+      <span class="lang-current" aria-current="true" lang={locale}>{locale.toUpperCase()}</span>
+      <a class="lang-other" href={otherHref} hreflang={other} lang={other}>
+        <span aria-hidden="true">{other.toUpperCase()}</span>
+        <span class="sr-only">{t(locale, other === 'en' ? 'lang.en' : 'lang.es')}</span>
+      </a>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"><i></i></div>
+</header>
+
+<script>
+  import { initNav } from '../scripts/nav.ts';
+  initNav();
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--cream);
+    color: var(--ink);
+    border-bottom: 2px solid var(--ink);
+  }
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem var(--pad);
+    min-height: 3.6rem;
+  }
+  .header-inner > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .brand {
+    font: 900 1.6rem/1 var(--stencil);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    margin-right: auto;
+  }
+  .site-nav {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Estrecho (por defecto y sin JS): sello "Menú" + popover */
+  .stamp {
+    display: grid;
+    place-items: center;
+    font: 900 1.05rem/1 var(--stencil);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    width: 4.2rem;
+    height: 4.2rem;
+    border-radius: 50%;
+    border: 3px double var(--red);
+    color: var(--red);
+    background: transparent;
+    cursor: pointer;
+    transform: rotate(-8deg);
+    margin: -0.3rem 0;
+    anchor-name: --menu-stamp;
+  }
+  .site-menu {
+    list-style: none;
+    padding: 0.7rem;
+    margin: 0;
+    scroll-target-group: auto;
+  }
+  .site-menu[popover] {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 6.5rem;
+    inset-block-start: anchor(--menu-stamp bottom);
+    inset-inline-end: 1rem;
+    margin-block-start: 0.6rem;
+    min-inline-size: 15rem;
+    max-inline-size: calc(100dvw - 2rem);
+    max-block-size: calc(100dvh - 6rem);
+    overflow: auto;
+    background: var(--cream);
+    color: var(--ink);
+    border: 3px double var(--red);
+    box-shadow: 0 12px 30px rgb(16 39 43 / 0.25);
+  }
+  .site-menu:is(:popover-open, .\:popover-open) {
+    display: grid;
+    gap: 0.1rem;
+  }
+  .site-menu a {
+    display: block;
+    font: 800 1.5rem/1 var(--shoulders);
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 0.7rem;
+    border-bottom: 3px solid transparent;
+  }
+  .site-menu a:hover {
+    border-color: var(--steel);
+  }
+  .site-menu a:is(:target-current, .target-current),
+  .site-menu a[aria-current='true'] {
+    border-color: var(--red);
+    color: var(--red);
+  }
+
+  /* Ancho (lo decide nav.ts midiendo si cabe) */
+  .site-header:global(.is-wide) .stamp {
+    display: none;
+  }
+  .site-header:global(.is-wide) .site-menu {
+    position: static;
+    display: flex;
+    gap: 0.2rem;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+    min-inline-size: 0;
+    max-block-size: none;
+  }
+  .site-header:global(.is-wide) .site-menu a {
+    font-size: 1.1rem;
+    padding: 0.65rem 0.8rem;
+  }
+  :global(.is-measuring) * {
+    transition: none !important;
+  }
+
+  .lang {
+    display: flex;
+    border: 2px solid var(--ink);
+    font: 800 1rem/1 var(--shoulders);
+    letter-spacing: 0.08em;
+  }
+  .lang-current,
+  .lang-other {
+    padding: 0.55rem 0.75rem;
+    text-decoration: none;
+  }
+  .lang-current {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .lang-other:hover {
+    background: var(--yellow);
+  }
+
+  /* Regla de bahías: avanza con el scroll */
+  .ruler {
+    position: relative;
+    height: 10px;
+    background: var(--cream) repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 3.125%);
+  }
+  .ruler i {
+    position: absolute;
+    inset: 0;
+    background: var(--yellow);
+    border-right: 3px solid var(--red);
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .ruler i {
+        animation: ruler linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+  }
+  @keyframes ruler {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .brand {
+      font-size: 1.35rem;
+    }
+  }
+  @media (forced-colors: active) {
+    .site-menu a[aria-current='true'] {
+      border-color: Highlight;
+    }
+  }
+</style>

@@ -1,0 +1,58 @@
+---
+import type { Locale } from '../data/types.ts';
+import { profile } from '../data/profile.ts';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <svg class="waterline" viewBox="0 0 1440 36" preserveAspectRatio="none" aria-hidden="true">
+    <path
+      d="M0 0h1440v14c-60 14-120 14-180 0s-120-14-180 0-120 14-180 0-120-14-180 0-120 14-180 0-120-14-180 0-120 14-180 0-120-14-180 0V0z"
+      fill="var(--cream)"></path>
+    <path
+      d="M0 16c60 14 120 14 180 0s120-14 180 0 120 14 180 0 120-14 180 0 120 14 180 0 120-14 180 0 120 14 180 0 120-14 180 0"
+      fill="none"
+      stroke="var(--cream-2)"
+      stroke-width="2"></path>
+  </svg>
+  <div class="row">
+    <span class="big">{profile.shortName}</span>
+    <p class="mono">© {year} {t(locale, 'footer.rights')}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--water);
+    color: var(--cream);
+    position: relative;
+    padding: 4.5rem var(--pad) 2rem;
+  }
+  .waterline {
+    position: absolute;
+    left: 0;
+    top: -1px;
+    width: 100%;
+    height: 36px;
+  }
+  .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+  }
+  .big {
+    font: 900 clamp(1.8rem, 1rem + 2vw, 2.6rem) / 1 var(--stencil);
+    text-transform: uppercase;
+  }
+  p {
+    font: 500 0.95rem var(--mono);
+  }
+</style>

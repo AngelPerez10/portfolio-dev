@@ -27,3 +27,17 @@ test('idiomas', () => {
     assert.match(html, /hreflang="en"/);
   }
 });
+
+test('navegación', () => {
+  const ids = ['proyectos', 'experiencia', 'stack', 'servicios', 'sobre-mi', 'contacto'];
+  for (const [path, other] of [['', '/en/'], ['en', '/']]) {
+    const html = page(path);
+    assert.equal(html.match(/<nav\b/g)?.length, 1, `un solo <nav> en /${path}`);
+    for (const id of ids) {
+      assert.match(html, new RegExp(`href="#${id}"`), `enlace a #${id} en /${path}`);
+      assert.match(html, new RegExp(`<section[^>]*id="${id}"[^>]*tabindex="-1"|<section[^>]*tabindex="-1"[^>]*id="${id}"`), `sección #${id}`);
+    }
+    assert.match(html, /popovertarget="site-menu"/);
+    assert.match(html, new RegExp(`href="${other}"[^>]*hreflang=|hreflang="[a-z]+"[^>]*href="${other}"`), `selector de idioma en /${path}`);
+  }
+});
