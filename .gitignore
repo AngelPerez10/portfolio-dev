@@ -23,3 +23,6 @@ bun.*
 
 package-lock.json
 .superpowers/
+
+# Herramientas de diseño locales
+.impeccable/
