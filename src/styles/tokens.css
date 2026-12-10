@@ -1,0 +1,39 @@
+/* Tokens del mundo "Plano de estiba". Las familias tipográficas llegan de la Fonts API de Astro. */
+:root {
+  /* Color: regiones completas, no acentos sueltos */
+  --water: #0f4f57; /* dársena: zonas de cubierta */
+  --water-deep: #0a3a41;
+  --cream: #f3f1ea; /* papel de manifiesto: zonas de documento */
+  --cream-2: #d3e6e0; /* texto secundario sobre agua */
+  --ink: #10272b; /* casco */
+  --ink-2: #3b5256; /* texto secundario sobre papel */
+  --steel: #59636e; /* retícula y estructura */
+  --red: #a63a2b; /* contenedor de cliente */
+  --blue: #1f4ea3; /* contenedor personal */
+  --yellow: #f2c230; /* empresa propia y acción primaria */
+  --yellow-hi: #ffd54a;
+  --green: #2f7d4a;
+  --ok: #8fd8a6;
+
+  /* Tipografía */
+  --stencil: var(--font-stencil);
+  --shoulders: var(--font-display);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+
+  /* Escala fluida (rem + vw, máx ≤ 2.5× mín) */
+  --step-display: clamp(3.25rem, 1rem + 5.6vw, 6rem);
+  --step-h2: clamp(2.5rem, 1rem + 5vw, 5rem);
+  --step-role: clamp(1.5rem, 1rem + 1.6vw, 2.3rem);
+  --step-lead: 1.18rem;
+
+  /* Ritmo */
+  --pad: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+  --section-y: clamp(4rem, 2rem + 6vw, 8rem);
+
+  /* Movimiento */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Material: corrugado de contenedor */
+  --corr: repeating-linear-gradient(90deg, rgb(0 0 0 / 0.22) 0 2px, rgb(255 255 255 / 0.11) 2px 4px, transparent 4px 10px);
+}

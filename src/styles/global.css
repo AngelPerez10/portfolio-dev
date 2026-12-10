@@ -1,0 +1,172 @@
+@import './tokens.css';
+
+:root {
+  accent-color: var(--yellow);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  scrollbar-color: var(--steel) var(--water-deep);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font: 400 1.0625rem/1.6 var(--body);
+  background: var(--cream);
+  color: var(--ink);
+  overflow-x: clip;
+  caret-color: var(--yellow);
+}
+
+::selection {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--ink);
+}
+
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+section[id]:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+time,
+.mono {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono {
+  font-family: var(--mono);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Regiones del mundo */
+.water {
+  background: var(--water);
+  color: var(--cream);
+  position: relative;
+  background-image: repeating-linear-gradient(180deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 34px);
+}
+
+.paper {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.corr {
+  background-color: var(--c, var(--steel));
+  background-image: var(--corr);
+}
+
+.section {
+  padding: var(--section-y) var(--pad);
+}
+
+.section-title {
+  font: 900 var(--step-h2) / 0.95 var(--stencil);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  font: 800 1.2rem/1 var(--shoulders);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 1.5rem;
+  border: 3px solid currentColor;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.3s var(--ease),
+    background-color 0.3s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: var(--ink);
+}
+
+.btn--primary:hover {
+  background: var(--yellow-hi);
+}
+
+.btn svg,
+.icon {
+  width: 1.2rem;
+  height: 1.2rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.2;
+  stroke-linecap: square;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:hover {
+    transform: none;
+  }
+}
