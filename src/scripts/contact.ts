@@ -23,6 +23,10 @@ export function initContactForm(): void {
     f.addEventListener('input', () => {
       if (f.getAttribute('aria-invalid') === 'true' && f.checkValidity()) f.removeAttribute('aria-invalid');
     });
+    // Igual que :user-invalid en CSS: el error se marca al salir del campo, no mientras se escribe.
+    f.addEventListener('blur', () => {
+      if (f.matches(':user-invalid')) f.setAttribute('aria-invalid', 'true');
+    });
   }
 
   form.addEventListener('submit', (e) => {
@@ -45,5 +49,29 @@ export function initContactForm(): void {
     const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value;
     location.href = buildMailto(form.dataset.to!, form.dataset.subject!, v('name'), v('email'), v('message'));
     setState('ok', form.dataset.msgOk);
+  });
+}
+
+/** Botón «Copiar» junto al correo: solo aparece si hay API de portapapeles. */
+export function initCopyEmail(): void {
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const label = btn?.querySelector<HTMLElement>('[data-copy-label]');
+  if (!btn || !label || !navigator.clipboard) return;
+  const idle = label.textContent ?? '';
+  let timer = 0;
+  btn.hidden = false;
+  btn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+    } catch {
+      return;
+    }
+    btn.dataset.state = 'done';
+    label.textContent = btn.dataset.copied ?? idle;
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      delete btn.dataset.state;
+      label.textContent = idle;
+    }, 2000);
   });
 }

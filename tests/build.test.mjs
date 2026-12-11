@@ -138,3 +138,13 @@ test('seo', () => {
   assert.ok(existsSync(join(dist, 'robots.txt')), 'robots.txt');
   assert.ok(existsSync(join(dist, 'og.png')), 'og.png');
 });
+
+test('contacto sin conocimiento de embarque y con canales directos', () => {
+  for (const path of ['index.html', 'en/index.html']) {
+    const html = readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
+    const contact = html.match(/<section id="contacto"[\s\S]*?<\/section>/)[0];
+    assert.doesNotMatch(contact, /conocimiento de embarque|bill of lading|embarcador|shipper/i);
+    assert.match(contact, /data-copy="angeelp7457@gmail\.com"[^>]*hidden/, 'copiar oculto sin JS');
+    assert.match(contact, /<form[^>]*aria-labelledby="contact-form-title"/);
+  }
+});

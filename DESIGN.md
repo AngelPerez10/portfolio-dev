@@ -165,7 +165,7 @@ Paleta portuaria a escala de región: agua y papel cubren la superficie, la tint
 - **Agua Profunda** (`water-deep`): fondo del bay plan (al 60%), pista de la barra de scroll y sombra de la hoja inferior móvil.
 - **Papel de Manifiesto** (`cream`): fondo de las regiones de documento, del encabezado, de fichas, placas y formularios; texto principal sobre agua.
 - **Espuma** (`cream-2`): texto secundario sobre agua (intros, coordenadas, rótulos del bay plan) y la línea de la marea en el pie.
-- **Casco** (`ink`): texto sobre papel, todos los bordes estructurales, la franja de manifiesto, la cabecera del conocimiento de embarque y los chips sólidos.
+- **Casco** (`ink`): texto sobre papel, todos los bordes estructurales, la franja de manifiesto, el marco del formulario de contacto y los chips sólidos.
 - **Casco Gris** (`ink-2`): texto secundario sobre papel (etiquetas de campo, encabezados de tabla, notas).
 - **Acero** (`steel`): retícula y estructura fina: líneas de tabla, subrayado de campos, remaches de placa, color de contenedor por defecto.
 
@@ -256,9 +256,13 @@ Rótulo de muelle: macizo, rectangular, en mayúsculas.
 - **Esquinas:** rectas. **Sombras:** ninguna (ver Elevation & Depth).
 
 ### Inputs / Fields
-- **Style:** el formulario es un conocimiento de embarque: rejilla de 6 columnas con celdas de borde de tinta de 1px dentro de un marco de 3px, cabecera de tinta. Cada campo es transparente, con subrayado de acero de 2px y texto Barlow 500 a 1.1rem; la etiqueta es un rótulo Barlow Condensed en casco gris.
-- **Focus:** el subrayado pasa a rojo óxido y el fondo se tiñe de amarillo al 18%.
-- **Error:** subrayado rojo de 3px. El estado del envío ocupa una caja con borde; en verde con texto crema si salió bien, en rojo si falló.
+- **Style:** el formulario de contacto es una hoja clara (`#fbfaf6`) con marco de tinta de 3px y título «Escríbeme» en Barlow Condensed; nombre y correo van en dos columnas y el mensaje a todo el ancho (una columna bajo 560px). Cada campo es una caja en papel con borde de 2px en casco gris y texto Barlow 500 a 1.08rem; la etiqueta es un rótulo Barlow Condensed 700 en tinta, siempre visible.
+- **Focus:** contorno amarillo de 3px, borde de tinta y fondo blanco; cursor de texto en rojo óxido.
+- **Error:** borde rojo de 3px, solo después de interactuar (`:user-invalid`) o al enviar, sincronizado con `aria-invalid`. El estado del envío ocupa una caja con borde; en verde con texto crema si salió bien, en rojo si falló.
+
+### Contacto
+- **Canal directo primero:** una línea de invitación, el correo como enlace grande en Barlow Condensed 800 subrayado en amarillo y un botón «Copiar» (solo si hay portapapeles). Debajo, renglones separados por filetes de tinta de 2px para LinkedIn, GitHub y el CV: tecla de tinta como en Stack (ícono de GitHub, monogramas «in» y «CV»), nombre en Barlow Condensed y el usuario en mono.
+- **Formulario a la derecha** (debajo en móvil). En 900px las dos columnas pasan a una.
 
 ### Navigation
 - **Franja de manifiesto:** banda de tinta sobre el encabezado, escrita como lista de datos (`<dl>`): estado con baliza verde (pulso lento solo si se permite el movimiento), puerto de origen, destino y, al extremo derecho, la hora local de Manzanillo (UTC−6) que se actualiza cada minuto; sin JS queda solo «UTC−6». Celdas separadas por filetes crema al 14%, etiqueta en Barlow 500 y valor en Barlow Condensed 700. En móvil, rejilla de dos columnas (estado y hora arriba, origen y destino abajo). El nombre no va en la franja: ya está en el encabezado y en la portada.

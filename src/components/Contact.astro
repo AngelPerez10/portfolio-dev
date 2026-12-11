@@ -1,0 +1,381 @@
+---
+import type { Locale } from '../data/types.ts';
+import { profile } from '../data/profile.ts';
+import { siGithub } from 'simple-icons';
+import { t } from '../i18n/ui.ts';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const handle = (url: string) => url.replace(/\/+$/, '').split('/').pop();
+---
+
+<section id="contacto" class="paper section contact" tabindex="-1" aria-labelledby="contact-title">
+  <h2 id="contact-title" class="section-title">{t(locale, 'contact.title')}</h2>
+  <div class="contact-grid">
+    <div class="direct">
+      <p class="lead">{t(locale, 'contact.lead')}</p>
+      <div class="mailrow">
+        <a class="bigmail" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <button class="copy" type="button" data-copy={profile.email} data-copied={t(locale, 'contact.copied')} hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM5 15H4V4h11v1"></path></svg>
+          <span data-copy-label aria-live="polite">{t(locale, 'contact.copy')}</span>
+        </button>
+      </div>
+      <ul class="channels">
+        <li>
+          <a href={profile.linkedin} target="_blank" rel="noopener">
+            <span class="key" aria-hidden="true"><b>in</b></span>
+            <span class="ch">
+              <span class="ch-name">{t(locale, 'contact.linkedin')}</span>
+              <span class="ch-sub">{handle(profile.linkedin)}</span>
+            </span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href={profile.github} target="_blank" rel="noopener">
+            <span class="key" aria-hidden="true">
+              <svg viewBox="0 0 24 24" focusable="false"><path d={siGithub.path}></path></svg>
+            </span>
+            <span class="ch">
+              <span class="ch-name">{t(locale, 'contact.github')}</span>
+              <span class="ch-sub">{handle(profile.github)}</span>
+            </span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+          </a>
+        </li>
+        <li>
+          <a href={profile.cv} download="CV-Adolfo-Angel-Perez-Salado.pdf">
+            <span class="key" aria-hidden="true"><b>CV</b></span>
+            <span class="ch">
+              <span class="ch-name">{t(locale, 'contact.cv')}</span>
+              <span class="ch-sub">PDF</span>
+            </span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"></path></svg>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <form
+      class="note"
+      data-contact-form
+      action={`mailto:${profile.email}`}
+      method="post"
+      enctype="text/plain"
+      aria-labelledby="contact-form-title"
+      data-to={profile.email}
+      data-subject={t(locale, 'contact.subject')}
+      data-msg-ok={t(locale, 'contact.ok')}
+      data-msg-error={t(locale, 'contact.error')}
+    >
+      <h3 id="contact-form-title">{t(locale, 'contact.formTitle')}</h3>
+      <div class="field">
+        <label for="contact-name">{t(locale, 'contact.name')}</label>
+        <input id="contact-name" name="name" autocomplete="name" required maxlength="120" />
+      </div>
+      <div class="field">
+        <label for="contact-email">{t(locale, 'contact.email')}</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+      </div>
+      <div class="field field--full">
+        <label for="contact-message">{t(locale, 'contact.message')}</label>
+        <textarea id="contact-message" name="message" rows="5" required maxlength="4000"></textarea>
+      </div>
+      <div class="foot">
+        <button class="btn btn--primary" type="submit">
+          {t(locale, 'contact.send')}
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"></path></svg>
+        </button>
+        <p class="status" role="status" data-contact-status data-state="idle">{t(locale, 'contact.idle')}</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { initContactForm, initCopyEmail } from '../scripts/contact.ts';
+  initContactForm();
+  initCopyEmail();
+</script>
+
+<style>
+  .section-title {
+    margin-bottom: 2.5rem;
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+
+  /* Canal directo: el correo manda, los demás canales van debajo como renglones */
+  .lead {
+    font: 500 var(--step-lead) / 1.5 var(--body);
+    color: var(--ink-2);
+    max-width: 34ch;
+    margin: 0 0 1.25rem;
+  }
+  /* El correo y su botón comparten tamaño: el botón mide en em del correo y se centra con la letra, no con el subrayado */
+  .mailrow {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    font-size: clamp(1.55rem, 0.9rem + 2.4vw, 3.1rem);
+    margin-bottom: 2.25rem;
+  }
+  .bigmail {
+    font: 800 1em / 1 var(--title);
+    letter-spacing: 0.005em;
+    text-decoration: none;
+    padding-bottom: 0.12em;
+    background: linear-gradient(var(--yellow), var(--yellow)) left bottom / 100% 0.1em no-repeat;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+  .bigmail:hover {
+    background-image: linear-gradient(var(--red), var(--red));
+  }
+  .copy {
+    flex: none;
+    align-self: center;
+    margin-bottom: 0.12em;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    height: max(2.75rem, 0.95em);
+    padding: 0 max(0.85rem, 0.3em);
+    font: 700 1rem/1 var(--title);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cream);
+    background: linear-gradient(180deg, #1d3a3f, var(--ink));
+    border: 0;
+    box-shadow:
+      inset 0 2px 0 rgb(243 241 234 / 0.16),
+      0 3px 0 #061619;
+    cursor: pointer;
+    transition: transform 0.15s var(--ease);
+  }
+  .copy[hidden] {
+    display: none;
+  }
+  .copy:hover {
+    background: var(--ink);
+  }
+  .copy:active {
+    transform: translateY(2px);
+    box-shadow: inset 0 2px 0 rgb(243 241 234 / 0.16), 0 1px 0 #061619;
+  }
+  .copy[data-state='done'] {
+    background: var(--green);
+    box-shadow: 0 3px 0 #1d5230;
+  }
+  .copy .icon {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+  @media (max-width: 480px) {
+    .copy {
+      width: 2.75rem;
+      padding: 0;
+      justify-content: center;
+    }
+    .copy [data-copy-label] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  .channels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .channels a {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.9rem 0;
+    border-bottom: 2px solid var(--ink);
+    text-decoration: none;
+  }
+  .channels a:hover .ch-name {
+    color: var(--red);
+  }
+  .channels a:hover > .icon {
+    transform: translate(2px, -2px);
+  }
+  .channels a > .icon {
+    transition: transform 0.25s var(--ease);
+  }
+  .ch {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+  .ch-name {
+    font: 700 1.3rem/1 var(--title);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .ch-sub {
+    font: 400 0.85rem/1.2 var(--mono);
+    color: var(--ink-2);
+    overflow-wrap: anywhere;
+  }
+  /* Misma tecla de tinta que en Stack */
+  .key {
+    width: 2.75rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    color: var(--cream);
+    background: linear-gradient(180deg, #1d3a3f, var(--ink));
+    box-shadow:
+      inset 0 2px 0 rgb(243 241 234 / 0.16),
+      0 3px 0 #061619;
+  }
+  .key svg {
+    width: 1.4rem;
+    height: 1.4rem;
+    fill: currentColor;
+  }
+  .key b {
+    font: 800 1.05rem/1 var(--title);
+    letter-spacing: 0.02em;
+  }
+
+  /* Nota escrita: hoja de papel con marco de tinta; los campos son cajas, no subrayados */
+  .note {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem 1rem;
+    border: 3px solid var(--ink);
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    background: #fbfaf6;
+  }
+  h3 {
+    grid-column: 1 / -1;
+    font: 800 clamp(1.5rem, 1rem + 1vw, 2rem) / 1 var(--title);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin: 0 0 0.25rem;
+  }
+  .field--full,
+  .foot {
+    grid-column: 1 / -1;
+  }
+  label {
+    display: block;
+    font: 700 1rem/1 var(--title);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  input,
+  textarea {
+    width: 100%;
+    font: 500 1.08rem/1.45 var(--body);
+    color: var(--ink);
+    caret-color: var(--red);
+    background: var(--cream);
+    border: 2px solid var(--ink-2);
+    border-radius: 0;
+    padding: 0.7rem 0.8rem;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--ink);
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 0;
+    border-color: var(--ink);
+    background: #fff;
+    box-shadow: none;
+  }
+  input:user-invalid,
+  textarea:user-invalid,
+  input[aria-invalid='true'],
+  textarea[aria-invalid='true'] {
+    border-color: var(--red);
+    border-width: 3px;
+    padding: calc(0.7rem - 1px) calc(0.8rem - 1px);
+  }
+  textarea {
+    resize: vertical;
+    min-height: 8.5rem;
+  }
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    align-items: center;
+    margin-top: 0.25rem;
+  }
+  .status {
+    flex: 1 1 16rem;
+    margin: 0;
+    font: 500 0.95rem/1.4 var(--body);
+    color: var(--ink-2);
+  }
+  .status[data-state='ok'],
+  .status[data-state='error'] {
+    font-weight: 600;
+    padding: 0.7rem 0.9rem;
+    color: var(--cream);
+    border: 2px solid var(--ink);
+  }
+  .status[data-state='ok'] {
+    background: var(--green);
+  }
+  .status[data-state='error'] {
+    background: var(--red);
+  }
+
+  @media (forced-colors: active) {
+    .key {
+      border: 1px solid CanvasText;
+    }
+    .key svg {
+      fill: CanvasText;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .copy,
+    .copy:active,
+    .channels a > .icon,
+    .channels a:hover > .icon {
+      transition: none;
+      transform: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .note {
+      grid-template-columns: 1fr;
+    }
+    .foot .btn {
+      width: 100%;
+    }
+  }
+</style>

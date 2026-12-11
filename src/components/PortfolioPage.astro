@@ -10,7 +10,7 @@ import Manifest from './Manifest.astro';
 import CargoClasses from './CargoClasses.astro';
 import Services from './Services.astro';
 import About from './About.astro';
-import BillOfLading from './BillOfLading.astro';
+import Contact from './Contact.astro';
 import { t } from '../i18n/ui.ts';
 
 interface Props {
@@ -30,7 +30,7 @@ const { locale } = Astro.props;
     <CargoClasses locale={locale} />
     <Services locale={locale} />
     <About locale={locale} />
-    <BillOfLading locale={locale} />
+    <Contact locale={locale} />
   </main>
   <SiteFooter locale={locale} />
 </Base>
