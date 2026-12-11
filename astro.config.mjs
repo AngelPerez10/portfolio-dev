@@ -11,19 +11,10 @@ export default defineConfig({
   },
   fonts: [
     {
-      name: 'Big Shoulders Stencil',
-      cssVariable: '--font-stencil',
+      name: 'Barlow Condensed',
+      cssVariable: '--font-title',
       provider: fontProviders.google(),
-      weights: [700, 900],
-      styles: ['normal'],
-      subsets: latin,
-      fallbacks: ['Impact', 'sans-serif'],
-    },
-    {
-      name: 'Big Shoulders',
-      cssVariable: '--font-display',
-      provider: fontProviders.google(),
-      weights: [600, 800],
+      weights: [600, 700, 800],
       styles: ['normal'],
       subsets: latin,
       fallbacks: ['Arial Narrow', 'sans-serif'],

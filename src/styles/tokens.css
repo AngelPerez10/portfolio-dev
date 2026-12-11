@@ -16,8 +16,7 @@
   --ok: #8fd8a6;
 
   /* Tipografía */
-  --stencil: var(--font-stencil);
-  --shoulders: var(--font-display);
+  --title: var(--font-title);
   --body: var(--font-body);
   --mono: var(--font-mono);
 

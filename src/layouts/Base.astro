@@ -51,8 +51,7 @@ const person = {
     <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_MX'} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    <Font cssVariable="--font-stencil" preload />
-    <Font cssVariable="--font-display" />
+    <Font cssVariable="--font-title" preload />
     <Font cssVariable="--font-body" preload />
     <Font cssVariable="--font-mono" />
     <slot name="head" />

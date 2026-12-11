@@ -115,9 +115,14 @@ time,
 }
 
 .section-title {
-  font: 900 var(--step-h2) / 0.95 var(--stencil);
+  font: 800 var(--step-h2) / 0.95 var(--title);
   text-transform: uppercase;
   letter-spacing: 0.01em;
+}
+
+/* Títulos en mayúsculas: el respaldo se iguala por altura de mayúscula mientras carga la fuente */
+:where(h1, h2, h3) {
+  font-size-adjust: cap-height from-font;
 }
 
 /* Botones */
@@ -126,7 +131,7 @@ time,
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  font: 800 1.2rem/1 var(--shoulders);
+  font: 700 1.2rem/1 var(--title);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;

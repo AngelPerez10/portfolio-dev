@@ -9,60 +9,141 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<div class="manifest" role="group" aria-label={t(locale, 'manifest.label')}>
-  <span><small>{t(locale, 'manifest.vessel')}</small><b>{profile.shortName}</b></span>
-  <span><small>{t(locale, 'manifest.origin')}</small><b>{t(locale, 'manifest.originValue')}</b></span>
-  <span><small>{t(locale, 'manifest.destination')}</small><b>{profile.mode[locale]}</b></span>
-  <span><small>{t(locale, 'manifest.status')}</small><b class="ok">{profile.status[locale]}</b></span>
+<div class="manifest-bar" role="group" aria-label={t(locale, 'manifest.label')}>
+  <dl class="manifest">
+    <div class="cell status">
+      <dt>{t(locale, 'manifest.status')}</dt>
+      <dd><span class="beacon" aria-hidden="true"></span>{profile.status[locale]}</dd>
+    </div>
+    <div class="cell">
+      <dt>{t(locale, 'manifest.origin')}</dt>
+      <dd>{t(locale, 'manifest.originValue')}</dd>
+    </div>
+    <div class="cell">
+      <dt>{t(locale, 'manifest.destination')}</dt>
+      <dd>{profile.mode[locale]}</dd>
+    </div>
+    <div class="cell clock">
+      <dt>{t(locale, 'manifest.time')}</dt>
+      <dd><time data-port-clock><span data-port-clock-hm></span><small>UTC−6</small></time></dd>
+    </div>
+  </dl>
 </div>
 
+<script>
+  import { startPortClock } from '../scripts/port-clock.ts';
+  startPortClock();
+</script>
+
 <style>
-  .manifest {
+  .manifest-bar {
     background: var(--ink);
     color: var(--cream);
+    border-bottom: 1px solid rgb(243 241 234 / 0.08);
+  }
+  .manifest {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.2rem 2rem;
-    padding: 0.55rem var(--pad);
-    font: 600 0.95rem/1.2 var(--shoulders);
-    letter-spacing: 0.08em;
+    align-items: stretch;
+    margin: 0;
+    padding: 0 var(--pad);
+  }
+  .cell {
+    display: grid;
+    align-content: center;
+    gap: 0.2rem;
+    padding: 0.5rem 1.5rem 0.55rem;
+    border-left: 1px solid rgb(243 241 234 / 0.14);
+  }
+  .cell:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .clock {
+    margin-left: auto;
+  }
+  dt {
+    font: 500 0.68rem/1.1 var(--body);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
-  }
-  span {
-    display: inline-flex;
-    gap: 0.6rem;
-    align-items: baseline;
-  }
-  small {
-    font: 500 0.78rem var(--body);
-    letter-spacing: 0.06em;
     color: var(--cream-2);
   }
-  b {
-    font-weight: 800;
+  dd {
+    margin: 0;
+    font: 700 1.08rem/1.1 var(--title);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
   }
-  .ok {
+  .status dd {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
     color: var(--ok);
   }
-  .ok::before {
-    content: '';
-    display: inline-block;
-    width: 0.6rem;
-    height: 0.6rem;
-    background: var(--green);
-    border: 1px solid var(--ok);
-    margin-right: 0.45rem;
+  /* Luz de baliza: verde fija; con movimiento permitido, un pulso lento */
+  .beacon {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--ok);
+    box-shadow: 0 0 0 3px rgb(143 216 166 / 0.18);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .beacon {
+      animation: beacon 2.6s var(--ease) infinite;
+    }
+  }
+  @keyframes beacon {
+    0% {
+      box-shadow: 0 0 0 0 rgb(143 216 166 / 0.55);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.6rem rgb(143 216 166 / 0);
+    }
+  }
+  time {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    font-variant-numeric: tabular-nums;
+  }
+  small {
+    font: 500 0.72rem/1 var(--mono);
+    letter-spacing: 0.02em;
+    color: var(--cream-2);
+  }
+  @media (forced-colors: active) {
+    .beacon {
+      background: CanvasText;
+    }
   }
   @media (max-width: 760px) {
     .manifest {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 0.35rem 1rem;
-      padding-block: 0.6rem;
+      grid-template-columns: 1fr auto;
+      column-gap: 1rem;
     }
-    span,
-    small {
-      display: block;
+    .cell,
+    .cell:first-child {
+      padding: 0.4rem 0;
+      border-left: 0;
+    }
+    .cell {
+      border-top: 1px solid rgb(243 241 234 / 0.1);
+    }
+    .status,
+    .clock {
+      grid-row: 1;
+      border-top: 0;
+    }
+    .clock {
+      grid-column: 2;
+      margin-left: 0;
+      justify-items: end;
+    }
+    dd {
+      font-size: 0.98rem;
     }
   }
 </style>

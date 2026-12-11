@@ -7,11 +7,11 @@ const es = {
   'skip': 'Saltar al contenido',
 
   'manifest.label': 'Manifiesto',
-  'manifest.vessel': 'Buque',
   'manifest.origin': 'Puerto de origen',
-  'manifest.originValue': 'Manzanillo MX',
+  'manifest.originValue': 'Manzanillo, MX',
   'manifest.destination': 'Destino',
   'manifest.status': 'Estado',
+  'manifest.time': 'Hora local',
 
   'nav.label': 'Principal',
   'nav.menu': 'Menú',
@@ -37,7 +37,7 @@ const es = {
 
   'work.title': 'Proyectos',
   'work.intro':
-    "El plano de estiba: cada celda es un proyecto, ubicado por bahía, fila y nivel. Los de 40' son los grandes; los de 20', los chicos. Elige uno para abrir su ficha de carga.",
+    "El plano de estiba: cada celda es un proyecto, ubicado por bahía, fila y nivel, en contenedores de 40', igual que en el buque de arriba. Elige uno para abrir su ficha de carga.",
   'work.planLabel': 'Plano de estiba de proyectos',
   'work.bay': 'Bahía',
   'sheet.type': 'Tipo',
@@ -99,11 +99,11 @@ const en: Record<UiKey, string> = {
   'skip': 'Skip to content',
 
   'manifest.label': 'Manifest',
-  'manifest.vessel': 'Vessel',
   'manifest.origin': 'Port of origin',
-  'manifest.originValue': 'Manzanillo MX',
+  'manifest.originValue': 'Manzanillo, MX',
   'manifest.destination': 'Destination',
   'manifest.status': 'Status',
+  'manifest.time': 'Local time',
 
   'nav.label': 'Main',
   'nav.menu': 'Menu',
@@ -129,7 +129,7 @@ const en: Record<UiKey, string> = {
 
   'work.title': 'Work',
   'work.intro':
-    "The stowage plan: each cell is a project, located by bay, row and tier. 40' cells are the large ones; 20', the small ones. Pick one to open its cargo sheet.",
+    "The stowage plan: each cell is a project, located by bay, row and tier, in 40' containers just like the ship above. Pick one to open its cargo sheet.",
   'work.planLabel': 'Project stowage plan',
   'work.bay': 'Bay',
   'sheet.type': 'Type',
