@@ -1,14 +1,15 @@
 ---
 import type { Locale } from '../data/types.ts';
 import { stack } from '../data/stack.ts';
+import { TOOL_ICONS } from '../data/stack-icons.ts';
 import { t } from '../i18n/ui.ts';
 
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
-/** Ancho de cada placa en la retícula de 12 columnas (orden de `stack`). */
-const SPANS = [5, 7, 5, 3, 4, 4, 8];
+/** Ancho de cada placa en la retícula de 12 columnas (orden de `stack`), según cuántas herramientas lleva. */
+const SPANS = [4, 8, 5, 3, 4, 3, 9];
 ---
 
 <section id="stack" class="water section cargo-classes" tabindex="-1" aria-labelledby="stack-title">
@@ -19,9 +20,23 @@ const SPANS = [5, 7, 5, 3, 4, 4, 8];
         <div class="plate" style={`--s: ${SPANS[i] ?? 4}`}>
           <h3>{g.group[locale]}</h3>
           <ul>
-            {g.items.map((item) => (
-              <li>{item}</li>
-            ))}
+            {g.items.map((item) => {
+              const icon = TOOL_ICONS[item];
+              return (
+                <li class="tool">
+                  <span class="key" aria-hidden="true">
+                    {icon && 'path' in icon ? (
+                      <svg viewBox="0 0 24 24" focusable="false">
+                        <path d={icon.path} />
+                      </svg>
+                    ) : (
+                      <b>{icon?.mono ?? item.slice(0, 3)}</b>
+                    )}
+                  </span>
+                  <span class="name">{item}</span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))
@@ -33,6 +48,7 @@ const SPANS = [5, 7, 5, 3, 4, 4, 8];
   .section-title {
     margin-bottom: 2.5rem;
   }
+  /* Costado de un contenedor: marco de tinta con esquineros; las placas van atornilladas encima */
   .side {
     --c: var(--steel);
     border: 3px solid var(--ink);
@@ -61,50 +77,115 @@ const SPANS = [5, 7, 5, 3, 4, 4, 8];
     grid-column: span var(--s);
     background: var(--cream);
     color: var(--ink);
-    padding: 1rem 1.1rem 1.1rem;
+    padding: 1.1rem 1.2rem 1.4rem;
     position: relative;
     border: 2px solid var(--ink);
     background-image:
+      radial-gradient(circle, var(--steel) 2.5px, transparent 3px),
+      radial-gradient(circle, var(--steel) 2.5px, transparent 3px),
       radial-gradient(circle, var(--steel) 2.5px, transparent 3px),
       radial-gradient(circle, var(--steel) 2.5px, transparent 3px);
     background-size: 12px 12px;
     background-repeat: no-repeat;
     background-position:
       4px 4px,
-      calc(100% - 4px) 4px;
+      calc(100% - 4px) 4px,
+      4px calc(100% - 4px),
+      calc(100% - 4px) calc(100% - 4px);
   }
   h3 {
-    font: 900 clamp(1.6rem, 1rem + 1.3vw, 2.3rem) / 1 var(--stencil);
+    font: 800 clamp(1.6rem, 1rem + 1.3vw, 2.3rem) / 1 var(--title);
     text-transform: uppercase;
     letter-spacing: 0.04em;
-    margin: 0.6rem 0 0.8rem;
+    margin: 0.5rem 0 1.1rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 2px solid var(--ink);
   }
   ul {
     list-style: none;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.5rem;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.4rem, 1fr));
+    gap: 1.2rem 0.8rem;
   }
-  li {
-    font: 700 1.05rem/1 var(--shoulders);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.3rem 0.55rem;
-    background: var(--ink);
+  .tool {
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    gap: 0.65rem;
+    text-align: center;
+  }
+  /* Tecla de acero entintado: cara con filo de luz arriba y canto sólido abajo, como pieza troquelada */
+  .key {
+    width: 3.5rem;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
     color: var(--cream);
+    background: linear-gradient(180deg, #1d3a3f, var(--ink));
+    box-shadow:
+      inset 0 2px 0 rgb(243 241 234 / 0.16),
+      0 4px 0 #061619;
+  }
+  .key svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: currentColor;
+  }
+  .key b {
+    font: 800 1.05rem/1 var(--title);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .name {
+    font: 700 0.95rem/1.1 var(--title);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    overflow-wrap: break-word;
+    hyphens: manual;
+  }
+  @media (forced-colors: active) {
+    .key {
+      border: 1px solid CanvasText;
+    }
+    .key svg {
+      fill: CanvasText;
+    }
   }
   @media (max-width: 1100px) {
     .plate {
       grid-column: span 6;
+    }
+    .plate:last-child {
+      grid-column: span 12;
     }
   }
   @media (max-width: 760px) {
     .side {
       grid-template-columns: 1fr;
     }
-    .plate {
+    .plate,
+    .plate:last-child {
       grid-column: auto;
+    }
+    .side {
+      padding: 0.9rem;
+    }
+    ul {
+      grid-template-columns: repeat(auto-fill, minmax(4.9rem, 1fr));
+      gap: 1.1rem 0.4rem;
+    }
+    .key {
+      width: 3.1rem;
+    }
+    .key svg {
+      width: 1.55rem;
+      height: 1.55rem;
+    }
+    .name {
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
     }
   }
 </style>
