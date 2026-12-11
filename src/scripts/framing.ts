@@ -2,12 +2,13 @@
 export const VFOV_HALF_TAN = Math.tan((15 * Math.PI) / 180);
 
 export function cameraTarget(compact: boolean) {
-  return { x: compact ? 1.2 : 0.9, y: compact ? 2.8 : 2.0, z: 0 };
+  // Centrado en la terminal: buque atracado, muelle y grúa
+  return { x: compact ? 0.3 : 0.2, y: compact ? 3.9 : 2.8, z: -0.6 };
 }
 
 export function cameraRadius(aspect: number, compact: boolean): number {
-  const need = (compact ? 4.4 : 6.0) / (VFOV_HALF_TAN * Math.min(aspect, 1.6));
-  if (!compact) return Math.max(14, need);
-  // La bahía compacta también se ajusta en alto: de la grúa (6.6) al casco (−1.0), con margen.
-  return Math.max(13, need, 3.9 / VFOV_HALF_TAN);
+  const need = (compact ? 5.0 : 7.2) / (VFOV_HALF_TAN * Math.min(aspect, 1.6));
+  if (!compact) return Math.max(16, need);
+  // La bahía compacta también se ajusta en alto: del caballete de la grúa (8.7) al casco (−1.0).
+  return Math.max(14, need, 5.0 / VFOV_HALF_TAN);
 }
