@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { ui } from '../src/i18n/ui.ts';
@@ -56,6 +57,22 @@ test('ninguna celda del plano de estiba se repite', () => {
       assert.ok(!cells.has(key), `celda ${key} ocupada dos veces (${p.name})`);
       cells.add(key);
     }
+  }
+});
+
+test('plano de estiba: todos de 40′, en las mismas bahías y niveles que la escena 3D', () => {
+  const tier = { 4: '82', 3: '84', 2: '86' };
+  const bay = { 2: '01', 4: '02', 6: '03' };
+  const scene = readFileSync(new URL('../src/scripts/cargo-scene.ts', import.meta.url), 'utf8');
+  const wide = scene.match(/LAYOUT_WIDE[^=]*=\s*\[([\s\S]*?)\];/)[1];
+  for (const p of projects) {
+    assert.equal(p.size, 40, `${p.name} no es de 40′`);
+    assert.equal(p.grid.span, 2, `${p.name} no ocupa la bahía completa`);
+    assert.equal(p.pos, `${bay[p.grid.col]}-01-${tier[p.grid.row]}`, `${p.name}: posición y celda no coinciden`);
+    const m = wide.match(new RegExp(`\\['${p.id}', (\\d), (\\d)\\]`));
+    assert.ok(m, `${p.id} no está en la escena 3D`);
+    assert.equal(Number(m[1]) * 2 + 2, p.grid.col, `${p.name}: otra bahía que en 3D`);
+    assert.equal(4 - Number(m[2]), p.grid.row, `${p.name}: otro nivel que en 3D`);
   }
 });
 

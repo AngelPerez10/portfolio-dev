@@ -9,9 +9,9 @@ export interface Project {
   /** Identificador de diseño estilo ISO 6346; no es un dato real. */
   code: string;
   kind: ProjectKind;
-  /** Contenedor de 40' (grande) o 20' (chico). */
-  size: 40 | 20;
-  /** Coordenada bahía-fila-nivel, p. ej. "03-02-84". */
+  /** Todos los proyectos son contenedores de 40', igual que en la escena 3D. */
+  size: 40;
+  /** Coordenada bahía-fila-nivel, p. ej. "03-01-84". */
   pos: string;
   /** Ubicación en la retícula del plano de estiba (columnas 2–7, filas 2–4). */
   grid: { col: number; span: 1 | 2; row: number };
