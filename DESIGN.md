@@ -1,6 +1,6 @@
 ---
 name: Adolfo Angel · Portafolio
-description: Portafolio de un ingeniero full-stack de México, dibujado como el plano de estiba de un buque portacontenedores.
+description: Portafolio de un ingeniero full-stack de Colima, México, dibujado como el plano de estiba de un buque portacontenedores.
 colors:
   water: "#0f4f57"
   water-deep: "#0a3a41"
@@ -130,7 +130,7 @@ components:
 
 **Creative North Star: "El plano de estiba"**
 
-El sistema es el documento de carga de un buque que sale de un puerto mexicano. Hay dos materiales y nada más: el agua de la dársena, donde va la carga (portada, bay plan, clases de carga, sobre mí, pie), y el papel de manifiesto, donde va lo que se firma (experiencia, servicios, contacto). Cada sección es una de las dos regiones a pantalla completa; el color llega por superficies enteras, no como acentos sueltos. Los proyectos son contenedores con su código, su tamaño (todos de 40', igual que en la escena 3D) y su posición bahía-fila-nivel, pintados del color de su clase.
+El sistema es el documento de carga de un buque que sale de un puerto de Colima. Hay dos materiales y nada más: el agua de la dársena, donde va la carga (portada, bay plan, clases de carga, sobre mí, pie), y el papel de manifiesto, donde va lo que se firma (experiencia, servicios, contacto). Cada sección es una de las dos regiones a pantalla completa; el color llega por superficies enteras, no como acentos sueltos. Los proyectos son contenedores con su código, su tamaño (todos de 40', igual que en la escena 3D) y su posición bahía-fila-nivel, pintados del color de su clase.
 
 La densidad es de documento operativo: retículas visibles, bordes duros de 2–3px en tinta, rótulos en mayúsculas con tracking amplio, coordenadas y fechas en monoespaciada tabular. La tipografía de display es una grotesca condensada de rotulación industrial (Barlow Condensed), como la señalética de un patio de contenedores. La profundidad no viene de sombras sino de la pila 3D (Three.js) de la portada y del corrugado vertical pintado sobre cada contenedor.
 
@@ -265,7 +265,7 @@ Rótulo de muelle: macizo, rectangular, en mayúsculas.
 - **Formulario a la derecha** (debajo en móvil). En 900px las dos columnas pasan a una.
 
 ### Navigation
-- **Franja de manifiesto:** banda de tinta sobre el encabezado, escrita como lista de datos (`<dl>`): estado con baliza verde (pulso lento solo si se permite el movimiento), puerto de origen, destino y, al extremo derecho, la hora local de México (UTC−6) que se actualiza cada minuto; sin JS queda solo «UTC−6». Celdas separadas por filetes crema al 14%, etiqueta en Barlow 500 y valor en Barlow Condensed 700. En móvil, rejilla de dos columnas (estado y hora arriba, origen y destino abajo). El nombre no va en la franja: ya está en el encabezado y en la portada.
+- **Franja de manifiesto:** banda de tinta sobre el encabezado, escrita como lista de datos (`<dl>`): estado con baliza verde (pulso lento solo si se permite el movimiento), puerto de origen, destino y, al extremo derecho, la hora local de Colima (UTC−6) que se actualiza cada minuto; sin JS queda solo «UTC−6». Celdas separadas por filetes crema al 14%, etiqueta en Barlow 500 y valor en Barlow Condensed 700. En móvil, rejilla de dos columnas (estado y hora arriba, origen y destino abajo). El nombre no va en la franja: ya está en el encabezado y en la portada.
 - **Encabezado:** fijo, en papel, con borde inferior de tinta de 2px; marca en Barlow Condensed a 1.6rem a la izquierda.
 - **Enlaces:** rótulos Barlow Condensed 700 en mayúsculas; al pasar, subrayado de acero de 3px; la sección activa en rojo con subrayado rojo.
 - **Estrecho / sin JS:** sello circular de 4.2rem con borde doble rojo y rótulo "Menú" en Barlow Condensed, que abre un popover anclado en papel con borde doble rojo y enlaces a 1.5rem.

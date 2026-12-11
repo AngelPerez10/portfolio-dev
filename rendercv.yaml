@@ -50,7 +50,7 @@ cv:
       - institution: "Universidad de Colima"
         area: "Ingeniería de Software"
         date: "Ago 2021 – Ago 2025"
-        location: "México"
+        location: "Colima, México"
     proyectos:
       - name: "MathPou"
         date: "Ene 2024 – Nov 2024"

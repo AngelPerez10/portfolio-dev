@@ -12,9 +12,9 @@ const css = () =>
     .map((f) => readFileSync(join(dist, '_astro', f), 'utf8'))
     .join('\n');
 
-test('reloj del puerto: hora de México en 24 h', () => {
+test('reloj del puerto: hora de Colima en 24 h', () => {
   assert.equal(PORT_ZONE, 'America/Mexico_City');
-  // 20:32 UTC = 14:32 en México (UTC−6, sin horario de verano)
+  // 20:32 UTC = 14:32 en Colima (UTC−6, sin horario de verano)
   const at = new Date('2026-12-10T20:32:00Z');
   assert.equal(portTime(at, 'es'), '14:32');
   assert.equal(portTime(at, 'en'), '14:32');

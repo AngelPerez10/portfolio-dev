@@ -1,4 +1,4 @@
-/** Hora local del puerto de origen (centro de México; UTC−6 todo el año). */
+/** Hora local del puerto de origen (Colima, México; UTC−6 todo el año). */
 export const PORT_ZONE = 'America/Mexico_City';
 
 export function portTime(at: Date, locale: string): string {
