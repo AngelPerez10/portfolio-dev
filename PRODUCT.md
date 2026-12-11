@@ -35,7 +35,7 @@ Ingeniero full-stack que entrega sistemas empresariales en producción (facturac
 
 ## Brand Commitments
 
-- Nombre: Adolfo Angel Pérez Salado ("Adolfo Angel"). De Manzanillo, Colima, México.
+- Nombre: Adolfo Angel Pérez Salado ("Adolfo Angel"). De México.
 - Título: Ingeniero de Software Full-Stack. Estado: disponible para trabajar, **remoto**.
 - Foto: `public/AngelPerez.png`, `public/me.png`.
 

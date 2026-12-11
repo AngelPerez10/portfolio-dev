@@ -70,7 +70,7 @@ export const experience: Experience[] = [
     role: { es: 'Ingeniería de Software', en: 'Software Engineering' },
     start: '2021-08',
     end: '2025-08',
-    place: { es: 'Colima, México', en: 'Colima, Mexico' },
+    place: { es: 'México', en: 'Mexico' },
     points: [],
   },
 ];

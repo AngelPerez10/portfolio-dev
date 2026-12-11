@@ -3,12 +3,12 @@ import type { Locale } from '../data/types.ts';
 const es = {
   'meta.title': 'Adolfo Angel · Ingeniero de Software Full-Stack',
   'meta.description':
-    'Adolfo Angel Pérez Salado, Ingeniero de Software Full-Stack de Manzanillo, Colima. Sistemas empresariales con Django, Rust y React. Disponible para trabajo remoto.',
+    'Adolfo Angel Pérez Salado, Ingeniero de Software Full-Stack de México. Sistemas empresariales con Django, Rust y React. Disponible para trabajo remoto.',
   'skip': 'Saltar al contenido',
 
   'manifest.label': 'Manifiesto',
   'manifest.origin': 'Puerto de origen',
-  'manifest.originValue': 'Manzanillo, MX',
+  'manifest.originValue': 'México',
   'manifest.destination': 'Destino',
   'manifest.status': 'Estado',
   'manifest.time': 'Hora local',
@@ -65,7 +65,7 @@ const es = {
 
   'about.title': 'Sobre mí',
   'about.p1':
-    'Soy de Manzanillo, Colima, México. Ingeniero de Software por la Universidad de Colima, con más de 2 años de experiencia construyendo los sistemas que las empresas usan todos los días.',
+    'Soy de México. Ingeniero de Software por la Universidad de Colima, con más de 2 años de experiencia construyendo los sistemas que las empresas usan todos los días.',
   'about.p2':
     'Me muevo del backend en Django o Rust a la interfaz en React, y también trabajo con asistentes de IA locales que corren en el servidor del cliente. Estoy disponible para trabajar en remoto.',
   'about.p3':
@@ -97,12 +97,12 @@ export type UiKey = keyof typeof es;
 const en: Record<UiKey, string> = {
   'meta.title': 'Adolfo Angel · Full-Stack Software Engineer',
   'meta.description':
-    'Adolfo Angel Pérez Salado, Full-Stack Software Engineer from Manzanillo, Colima. Business systems with Django, Rust and React. Available for remote work.',
+    'Adolfo Angel Pérez Salado, Full-Stack Software Engineer from Mexico. Business systems with Django, Rust and React. Available for remote work.',
   'skip': 'Skip to content',
 
   'manifest.label': 'Manifest',
   'manifest.origin': 'Port of origin',
-  'manifest.originValue': 'Manzanillo, MX',
+  'manifest.originValue': 'Mexico',
   'manifest.destination': 'Destination',
   'manifest.status': 'Status',
   'manifest.time': 'Local time',
@@ -159,7 +159,7 @@ const en: Record<UiKey, string> = {
 
   'about.title': 'About',
   'about.p1':
-    'I am from Manzanillo, Colima, Mexico. A Software Engineer from the Universidad de Colima with 2+ years of experience building the systems companies run on every day.',
+    'I am from Mexico. A Software Engineer from the Universidad de Colima with 2+ years of experience building the systems companies run on every day.',
   'about.p2':
     'I move from the Django or Rust backend to the React interface, and I also work with local AI assistants that run on the client’s own server. I am available to work remotely.',
   'about.p3':

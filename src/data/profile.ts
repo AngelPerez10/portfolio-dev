@@ -4,7 +4,7 @@ export const profile = {
   name: 'Adolfo Angel Pérez Salado',
   shortName: 'Adolfo Angel',
   role: { es: 'Ingeniero de Software Full-Stack', en: 'Full-Stack Software Engineer' } satisfies L10n,
-  location: 'Manzanillo, Colima, México',
+  location: 'México',
   status: { es: 'Disponible', en: 'Available' } satisfies L10n,
   mode: { es: 'Remoto', en: 'Remote' } satisfies L10n,
   pitch: {
