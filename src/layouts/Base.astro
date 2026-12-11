@@ -1,5 +1,7 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, getImage } from 'astro:assets';
+import ogSource from '../assets/og.png';
+import portrait from '../assets/AngelPerez.png';
 import '../styles/global.css';
 import { profile } from '../data/profile.ts';
 
@@ -12,7 +14,10 @@ interface Props {
 const { locale, title, description } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
 const alternates = { es: new URL('/', site).href, en: new URL('/en/', site).href };
-const ogImage = new URL('/og.png', site).href;
+// Astro optimiza ambas imágenes en el build; el PNG original ya no se publica tal cual.
+const og = await getImage({ src: ogSource, width: 1200, height: 630, format: 'jpg', quality: 82 });
+const photo = await getImage({ src: portrait, width: 800, format: 'jpg', quality: 82 });
+const ogImage = new URL(og.src, site).href;
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -20,7 +25,7 @@ const person = {
   jobTitle: profile.role[locale],
   email: `mailto:${profile.email}`,
   url: alternates[locale],
-  image: new URL(profile.photo, site).href,
+  image: new URL(photo.src, site).href,
   address: { '@type': 'PostalAddress', addressLocality: 'Manzanillo', addressRegion: 'Colima', addressCountry: 'MX' },
   sameAs: [profile.linkedin, profile.github],
 };
@@ -45,14 +50,22 @@ const person = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={alternates[locale]} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={locale === 'es' ? 'es_MX' : 'en_US'} />
     <meta property="og:locale:alternate" content={locale === 'es' ? 'en_US' : 'es_MX'} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(person)} />
-    <Font cssVariable="--font-title" preload />
-    <Font cssVariable="--font-body" preload />
+    {/* Solo se precarga lo que se ve al abrir: títulos 700/800 y texto 400, subconjunto latino. El resto llega bajo demanda. */}
+    <Font
+      cssVariable="--font-title"
+      preload={[
+        { weight: 800, subset: 'latin' },
+        { weight: 700, subset: 'latin' },
+      ]}
+    />
+    <Font cssVariable="--font-body" preload={[{ weight: 400, subset: 'latin' }]} />
     <Font cssVariable="--font-mono" />
     <slot name="head" />
   </head>

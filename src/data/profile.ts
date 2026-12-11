@@ -15,5 +15,4 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/adolfo-angel-perez-salado-b83b99234',
   github: 'https://github.com/AngelPerez10',
   cv: '/cv.pdf',
-  photo: '/AngelPerez.png',
 } as const;

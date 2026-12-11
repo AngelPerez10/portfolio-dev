@@ -122,7 +122,7 @@ test('seo', () => {
     const head = html.split('</head>')[0];
     assert.match(head, titles[path]);
     assert.match(head, /<meta name="description" content="[^"]{60,}"/);
-    assert.match(head, /<meta property="og:image" content="https:\/\/[^"]+\/og\.png"/);
+    assert.match(head, /<meta property="og:image" content="https:\/\/[^"]+\/_astro\/og\.[^"]+\.jpg"/);
     assert.match(head, /<meta property="og:locale" content="(es_MX|en_US)"/);
     assert.match(head, /<meta name="twitter:card" content="summary_large_image"/);
     assert.match(head, /<link rel="canonical" href="https:\/\/[^"]+"/);
@@ -136,7 +136,14 @@ test('seo', () => {
     assert.deepEqual(person.sameAs.sort(), ['https://github.com/AngelPerez10', 'https://www.linkedin.com/in/adolfo-angel-perez-salado-b83b99234']);
   }
   assert.ok(existsSync(join(dist, 'robots.txt')), 'robots.txt');
-  assert.ok(existsSync(join(dist, 'og.png')), 'og.png');
+  for (const path of ['index.html', 'en/index.html']) {
+    const html = readFileSync(join(dist, path), 'utf8');
+    const og = html.match(/property="og:image" content="https?:\/\/[^/]+(\/_astro\/[^"]+\.jpg)"/);
+    assert.ok(og && existsSync(join(dist, og[1])), 'og:image optimizada y publicada');
+    const preloads = html.match(/rel="preload"[^>]*as="font"/g) ?? [];
+    assert.ok(preloads.length > 0 && preloads.length <= 3, `fuentes precargadas: ${preloads.length}`);
+  }
+  assert.ok(!existsSync(join(dist, 'AngelPerez.png')), 'sin el PNG original de 480 KB en public');
 });
 
 test('contacto sin conocimiento de embarque y con canales directos', () => {
